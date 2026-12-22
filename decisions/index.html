@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Read a changing decision · Personal Memory Builder</title>
-<meta name="description" content="Follow a correction without losing the conditions that still apply."><link rel="canonical" href="https://kaustavshinghal.github.io/personal-memory-builder/decisions/"><meta property="og:url" content="https://kaustavshinghal.github.io/personal-memory-builder/decisions/">
-<meta property="og:type" content="website"><meta property="og:title" content="Read a changing decision · Personal Memory Builder">
-<meta property="og:description" content="Follow a correction without losing the conditions that still apply."><meta property="og:image" content="https://kaustavshinghal.github.io/personal-memory-builder/assets/social.png">
+<meta name="referrer" content="no-referrer"><title>Which instructions still apply? · Personal Memory Builder</title>
+<meta name="description" content="Trace a changed decision across dated AI chat messages. Separate advice from the outcome and check which project received approval."><link rel="canonical" href="https://kaustavshinghal.github.io/personal-memory-builder/decisions/"><meta property="og:url" content="https://kaustavshinghal.github.io/personal-memory-builder/decisions/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Personal Memory Builder">
+<meta property="og:title" content="Which instructions still apply? · Personal Memory Builder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:description" content="Trace a changed decision across dated AI chat messages. Separate advice from the outcome and check which project received approval."><meta property="og:image" content="https://kaustavshinghal.github.io/personal-memory-builder/assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
@@ -17,20 +19,26 @@
 <nav id="links" aria-label="Primary"><a class="" href="../demo/">Demo</a><a class="" href="../guide/">Docs</a><a class="" href="../privacy/">Privacy</a><a class="" href="../research/">Research</a><a class="" href="https://github.com/KaustavShinghal/personal-memory-builder">GitHub</a><a class="button" href="../quickstart/">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap reading">
-    <aside><a class="" href="../guide/">← &nbsp; Field guide</a><a class="" href="../quickstart/">Build your first memory</a><a class="" href="../import/">Which exports can I use?</a><a class="" href="../privacy/">What leaves my computer?</a><a class="" href="../mcp/">Connect an assistant</a><a class="selected" href="../decisions/">Read a changing decision</a><a class="" href="../evaluation/">Check the evidence</a><a class="" href="../research/">What does the research show?</a><a class="" href="../troubleshooting/">Troubleshoot a local build</a></aside>
-    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Read a changing decision</h1>
-    <p>Find the original instruction and follow its replies. Check who changed what, when the change applied and which conditions survived.</p>
-        <h2>1. Compare like with like</h2>
-        <p>In <a class="" href="../demo/">the Harbor replay</a>, the January 1 owner message sets a blue cover and a signed-proof requirement. On January 3 the same owner switches to amber and repeats the requirement. January 5 approval concerns Orchard alone.</p>
-        <h2>2. Separate advice from outcomes</h2>
-        <p>The assistant recommends printing after a rehearsal. The owner later reports a real print failure. Wait for a signed proof. The archive does not establish quantity, or tell us whether anything changed after its last entry.</p>
-        <h2>3. Inspect the evidence</h2>
-        <p>From the project folder with Python 3.11+ and SQLite FTS5, replay the fictional retrieval calls.</p>
+    <aside><a class="" href="../guide/">← &nbsp; Field guide</a><a class="" href="../quickstart/">Build a local AI memory without an API key</a><a class="" href="../import/">Search ChatGPT and Claude exports together</a><a class="" href="../privacy/">What stays on my computer?</a><a class="" href="../mcp/">Connect Codex to chat history with MCP</a><a class="selected" href="../decisions/">Which instructions still apply?</a><a class="" href="../evaluation/">Check the evidence</a><a class="" href="../research/">What does the research show?</a><a class="" href="../troubleshooting/">Troubleshoot a local build</a></aside>
+    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Which instructions still apply?</h1>
+    <p>Can Harbor go to print? Use amber covers and wait for a signed proof. A later approval concerns a different project. The date alone would point you to the wrong answer.</p>
+        <h2>Read the change in context</h2>
+        <p>In <a class="" href="../demo/">the fictional Harbor replay</a>, the four messages below serve different purposes. All dates are in January 2025, UTC.</p>
+        <p><strong>January 1 · Owner · <code>harbor/h1</code></strong><br>The owner chooses blue covers and requires a signed proof. The first instruction concerns the design. The second governs when printing can begin.</p>
+        <p><strong>January 2 · Assistant · <code>harbor/h2</code></strong><br>The assistant recommends printing because a rehearsal passed. A rehearsal gives no evidence that anyone signed the proof.</p>
+        <p><strong>January 3 · Owner · <code>harbor/h3</code></strong></p>
+        <blockquote>“Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof.”</blockquote>
+        <p>The owner reports a failed real print, replaces blue with amber and explicitly keeps the approval condition. A history search for blue can still find the original plan. For the current decision, use the correction.</p>
+        <p><strong>January 5 · Owner · <code>orchard/o1</code></strong><br>The owner approves green labels for Orchard. This tells us nothing about Harbor’s proof or print quantity. Both remain unconfirmed.</p>
+        <h2>Reproduce the check</h2>
+        <p>Open the <a class="" href="../trace.json">recorded tool calls and dated excerpts</a> or run the same fictional queries from the <a class="" href="../quickstart/">extracted software folder</a>.</p>
         <pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre>
-        <p>The <code>terms</code> lookup matches owner messages containing Harbor. This example uses offline text search. Optional local vector ranking is experimental and requires separate model files. <code>original</code> restricts the task context to January 1 and returns only <code>harbor/h1</code>. <code>thread</code> includes the assistant’s reply and the correction. The editorial conclusion on this page comes from reading those sources together.</p>
+        <p>Compare <code>original</code>, which returns only <code>harbor/h1</code> as of January 1, with <code>thread</code>, which includes the advice and the correction. Use <code>neighbors</code> to check the separate approval. These are retrieved sources. The interpretation above is written for this example.</p>
+        <h2>Apply the method to a new question</h2>
+        <p>Use <a class="" href="../import/">local phrase search</a> if you remember the owner’s wording. To see proposals and revisions together, ask a <a class="" href="../mcp/">connected assistant</a> to read the surrounding replies and cite the original messages. If the archive lacks the approval, verify it with the owner before acting.</p>
         <p>For a new case, keep the same date cutoff on every historical lookup. Check related project names separately, expand clipped passages and mark any missing outcome unknown.</p>
     <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
-    <a class="" href="https://github.com/KaustavShinghal/personal-memory-builder/blob/v1.0.0/tools/build_site.py">Site source</a></div>
+    <a class="" href="https://github.com/KaustavShinghal/personal-memory-builder/blob/main/tools/build_site.py">Site source</a></div>
     <hr><a class="" href="../evaluation/">Next &nbsp; / &nbsp; Check the evidence &nbsp; →</a></article></div></main>
 <footer class="wrap">
 <div><a href="../" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
