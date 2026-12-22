@@ -1,0 +1,10 @@
+[
+  {"tool":"get_task_context","args":{"task":"What should we do next?","recent_context":"Harbor printing"},"expect":[["harbor","h3","user","real print failed"],["harbor","h3","user","signed proof"]]},
+  {"tool":"get_task_context","args":{"task":"What was decided on Harbor covers?","as_of":"2025-01-01"},"expect":[["harbor","h1","user","blue covers"]],"forbid":["amber","real print failed"]},
+  {"tool":"read_conversation","args":{"chat_id":"harbor","center_node":"h2"},"expect":[["harbor","h2","assistant","rehearsal passed"],["harbor","h3","user","amber"]]},
+  {"tool":"compare_projects","args":{"projects":["Harbor","Orchard"],"topic":"proof"},"expect":[["harbor","h3","user","amber"],["orchard","o1","user","green labels"]]},
+  {"tool":"search_history","args":{"query":"TangerineExcluded","match":"phrase","include_alternate":true},"empty":true},
+  {"tool":"get_source_message","args":{"chat_id":"held","node":"p1","include_alternate":true},"empty":true},
+  {"tool":"get_task_context","args":{"task":"What now?"},"no_sources":true},
+  {"tool":"get_evidence_links","args":{"topic":"Harbor proof"},"expect":[["harbor","h3","user","amber"],["harbor","h1","user","blue covers"]]}
+]

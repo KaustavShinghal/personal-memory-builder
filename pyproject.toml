@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-memory-builder"
+version = "1.0.0"
+description = "Build private, searchable AI memory from conversation exports."
+readme = "docs/PACKAGE_README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Kaustav Shinghal"}]
+keywords = ["ai-memory", "mcp", "chat-exports", "local-first", "sqlite"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = []
+
+[project.optional-dependencies]
+semantic = ["numpy>=1.26,<3", "onnxruntime>=1.18,<2", "tokenizers>=0.20,<1"]
+
+[project.urls]
+Repository = "https://github.com/KaustavShinghal/personal-memory-builder"
+Documentation = "https://github.com/KaustavShinghal/personal-memory-builder/blob/main/START_HERE.md"
+Issues = "https://github.com/KaustavShinghal/personal-memory-builder/issues"
+
+[project.scripts]
+personal-memory-builder = "personal_memory_builder.pmb_launch:main"
+
+[tool.setuptools]
+packages = ["personal_memory_builder", "personal_memory_builder.engine"]
+package-dir = {"personal_memory_builder" = ".", "personal_memory_builder.engine" = "engine"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+personal_memory_builder = [
+    "examples/conversations.json", "examples/reviews.json", "examples/checks.json",
+    "examples/longitudinal-history.json", "examples/longitudinal-review.json",
+    "capabilities.json",
+]

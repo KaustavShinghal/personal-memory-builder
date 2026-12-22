@@ -1,0 +1,15 @@
+name: Request a private security contact
+description: Ask the maintainer for a private reporting channel without disclosing details
+title: "Private security contact requested"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If private vulnerability reporting is enabled in the Security tab, use that instead. Do not include an issue description, reproduction steps, affected paths, source data, or credentials in this public request.
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Private channel
+      options:
+        - label: I am requesting a private channel and have left vulnerability details out of this issue.
+          required: true

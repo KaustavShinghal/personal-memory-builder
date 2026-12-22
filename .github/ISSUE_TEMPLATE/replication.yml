@@ -1,0 +1,35 @@
+name: Replication or compatibility report
+description: Share an independent trial with fictional inputs
+title: "[Replication]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional data, redacted paths and aggregate results. Never attach a real archive, snapshot, plan, source identifiers, model transcript or private client configuration.
+  - type: input
+    id: version
+    attributes:
+      label: Version tested
+    validations:
+      required: true
+  - type: textarea
+    id: experiment
+    attributes:
+      label: Test environment and method
+      description: OS, Python/SQLite, client and model if used, protocol versus named-client invocation, fixture and commands.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Observed results
+      description: Include numerator and denominator, skips, timeouts, limitations and any first-attempt versus rerun distinction.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data privacy
+      options:
+        - label: I checked that the report contains fictional examples and no confidential data.
+          required: true

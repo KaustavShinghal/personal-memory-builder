@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Connect an assistant · Personal Memory Builder</title>
+<meta name="description" content="Give a compatible Model Context Protocol (MCP) client read-only access.">
+<meta property="og:type" content="website"><meta property="og:title" content="Connect an assistant · Personal Memory Builder">
+<meta property="og:description" content="Give a compatible Model Context Protocol (MCP) client read-only access."><meta property="og:image" content="../assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<nav aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+</header>
+<main id="main"><div class="wrap reading">
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="selected" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">04 &nbsp; / &nbsp; mcp &nbsp; / &nbsp; v1.0.0</span><h1>Connect an assistant</h1>
+    <p>A compatible local client can start the read-only server over standard input and output (stdio). A client that requires a public URL cannot connect directly. Import support for a platform does not establish client compatibility.</p>
+        <h2>Check before connecting</h2>
+        <p>Start in the source folder with a <a class="" href="../quickstart/index.html">verified guided build</a>. Check the local tool catalog.</p>
+        <pre><code>python -I -B -X utf8 builder.py catalog</code></pre>
+        <p>Expect 23 definitions, including <code>get_task_context</code>, <code>read_conversation</code> and <code>get_source_message</code>.</p>
+        <h2>Preview the client configuration</h2>
+        <p>Replace <code>PRIVATE_HOME</code> with the absolute directory from setup. The guided configuration targets are <code>codex</code> and <code>claude-code</code>. Confirm the installed client supports this configuration before use.</p>
+        <pre><code>python -I -B -X utf8 builder.py connect --home &quot;PRIVATE_HOME&quot; --client codex --dry-run</code></pre>
+        <p>Read the preview. Only after approving full eligible archive access, replace <code>--dry-run</code> with <code>--approve-full</code>. Open the generated project in a trusted client. Review any prompt before enabling a server.</p>
+        <pre><code>python -I -B -X utf8 builder.py test-connection --home &quot;PRIVATE_HOME&quot; --client codex</code></pre>
+        <p>The local probe checks the protocol. In a separate test, Codex CLI 0.179.0 on Windows listed 23 tools and completed six synthetic calls through its app-server. No model turn was run. Claude Code was checked at the configuration and protocol level only. Independently start a fresh client session. Ask for one known message with its date and speaker, then a withheld one. Stop on unexpected evidence.</p>
+        <h2>Disconnect</h2>
+        <pre><code>python -I -B -X utf8 builder.py disconnect --home &quot;PRIVATE_HOME&quot; --client codex</code></pre>
+        <p>Close the client and confirm the connection no longer works. Previously exposed excerpts can persist in client history.</p>
+        <h2>What if my laptop is off?</h2>
+        <p>The local service needs a running machine. Remote access is outside this release. It would require separate hosting, authentication, client compatibility checks, a budget and a way to revoke access. Never expose the local server directly.</p>
+    <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
+    </div>
+    <hr><a class="" href="../decisions/index.html">Next &nbsp; / &nbsp; Read a changing decision &nbsp; →</a></article></div></main>
+<footer class="wrap">
+<div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
+</body></html>

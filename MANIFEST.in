@@ -1,0 +1,18 @@
+global-exclude *
+include pyproject.toml setup.py MANIFEST.in LICENSE NOTICE README.md
+include docs/PACKAGE_README.md docs/PACKAGING.md
+include capabilities.json
+include adapters.py assemble.py builder.py connections.py enrichment.py evaluate.py
+include guided.py intake.py pmb_launch.py profile_build.py review_queue.py
+include engine/action_review.py engine/advice_check.py engine/advice_history.py
+include engine/coaching_history.py engine/coaching_packet.py engine/decision_index.py
+include engine/decision_journal.py engine/decision_reader.py engine/decision_review.py
+include engine/development_profile.py engine/evidence_links.py engine/evidence_requirements.py
+include engine/evolution_index.py engine/evolution_profile.py engine/experience_followups.py
+include engine/experience_index.py engine/experience_profile.py engine/focus_index.py
+include engine/local_semantic.py engine/memory.py engine/memory_corpora.py engine/memory_hybrid.py
+include engine/memory_inspection.py engine/memory_mcp.py engine/memory_review.py
+include engine/outcome_history.py engine/project_focus.py engine/project_history.py
+include engine/screening.py engine/task_context.py
+include examples/conversations.json examples/reviews.json examples/checks.json
+include examples/longitudinal-history.json examples/longitudinal-review.json

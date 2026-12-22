@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Arial, sans-serif" font-size="18" fill="#192b49">
+<title>What stays on the computer and what a connected assistant can read</title>
+<desc>Selected text enters a screened local SQLite index. Local queries stay on this device. A connected client can read eligible excerpts and may forward them to its model provider.</desc>
+<rect width="900" height="420" fill="#faf7ef"/>
+<path d="M36 34H864V238H36z" fill="#e3edff" stroke="#143e9c" stroke-width="2"/>
+<text x="59" y="75" font-size="16" letter-spacing="2" fill="#143e9c" font-weight="bold">ON YOUR COMPUTER</text>
+<g stroke="#143e9c" stroke-width="2" fill="white"><rect x="60" y="102" width="185" height="106"/><rect x="335" y="102" width="228" height="106"/><rect x="653" y="102" width="186" height="106"/></g>
+<g text-anchor="middle" font-size="22" font-weight="bold"><text x="153" y="144">Exports</text><text x="449" y="144">Private index</text><text x="746" y="144">Local search</text></g>
+<g text-anchor="middle"><text x="153" y="176">Selected text</text><text x="449" y="176">SQLite + evidence</text><text x="746" y="176">Cited results</text></g>
+<path d="M245 155h79m-10-8 10 8-10 8m249-8h79m-10-8 10 8-10 8M449 208v80m-8-10 8 10 8-10" stroke="#143e9c" fill="none" stroke-width="3"/>
+<text x="289" y="137" text-anchor="middle" font-size="16">Review</text>
+<text x="604" y="137" text-anchor="middle" font-size="16">Ask</text>
+<text x="467" y="268" fill="#143e9c">Read-only MCP</text>
+<path fill="#ffda8e" d="M335 300h228v82H335z"/>
+<text x="60" y="328" font-size="16" letter-spacing="2" font-weight="bold">OPTIONAL CLIENT</text>
+<text x="60" y="357">Check data settings first</text>
+<text x="449" y="332" text-anchor="middle" font-weight="bold" font-size="21">Assistant</text>
+<text x="449" y="359" text-anchor="middle">Eligible excerpts</text>
+<path d="M563 341h78m-10-8 10 8-10 8" stroke="#192b49" stroke-width="3" fill="none"/>
+<text x="663" y="334">May send text to</text><text x="663" y="359">a model provider</text>
+</svg>

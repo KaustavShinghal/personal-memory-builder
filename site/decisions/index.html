@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Read a changing decision · Personal Memory Builder</title>
+<meta name="description" content="Follow a correction without losing the conditions that still apply.">
+<meta property="og:type" content="website"><meta property="og:title" content="Read a changing decision · Personal Memory Builder">
+<meta property="og:description" content="Follow a correction without losing the conditions that still apply."><meta property="og:image" content="../assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<nav aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+</header>
+<main id="main"><div class="wrap reading">
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="selected" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">05 &nbsp; / &nbsp; decisions &nbsp; / &nbsp; v1.0.0</span><h1>Read a changing decision</h1>
+    <p>Find the original instruction and follow its replies. Check who changed what, when the change applied and which conditions survived.</p>
+        <h2>1. Compare like with like</h2>
+        <p>In <a class="" href="../demo/index.html">the Harbor replay</a>, the January 1 owner message sets a blue cover and a signed-proof requirement. On January 3 the same owner switches to amber and repeats the requirement. January 5 approval concerns Orchard alone.</p>
+        <h2>2. Separate advice from outcomes</h2>
+        <p>The assistant recommends printing after a rehearsal. The owner later reports a real print failure. Wait for a signed proof. The archive does not establish quantity, or tell us whether anything changed after its last entry.</p>
+        <h2>3. Inspect the evidence</h2>
+        <p>From the project folder with Python 3.11+ and SQLite FTS5, replay the fictional retrieval calls.</p>
+        <pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre>
+        <p>The <code>terms</code> lookup matches owner messages containing Harbor. This example uses offline text search. Optional local vector ranking is experimental and requires separate model files. <code>original</code> restricts the task context to January 1 and returns only <code>harbor/h1</code>. <code>thread</code> includes the assistant’s reply and the correction. The editorial conclusion on this page comes from reading those sources together.</p>
+        <p>For a new case, keep the same date cutoff on every historical lookup. Check related project names separately, expand clipped passages and mark any missing outcome unknown.</p>
+    <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
+    </div>
+    <hr><a class="" href="../evaluation/index.html">Next &nbsp; / &nbsp; Check the evidence &nbsp; →</a></article></div></main>
+<footer class="wrap">
+<div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
+</body></html>

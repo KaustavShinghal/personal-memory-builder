@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Troubleshoot a local build · Personal Memory Builder</title>
+<meta name="description" content="Diagnose missing messages, connection issues and stale releases.">
+<meta property="og:type" content="website"><meta property="og:title" content="Troubleshoot a local build · Personal Memory Builder">
+<meta property="og:description" content="Diagnose missing messages, connection issues and stale releases."><meta property="og:image" content="../assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<nav aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+</header>
+<main id="main"><div class="wrap reading">
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="selected" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">08 &nbsp; / &nbsp; troubleshooting &nbsp; / &nbsp; v1.0.0</span><h1>Troubleshoot a local build</h1>
+    <p>Keep the originals intact. Work from a clean project folder with the intended Python interpreter and a separate private destination.</p>
+        <h2>The first command failed</h2>
+        <pre><code>python -I -B -X utf8 builder.py doctor</code></pre>
+        <p>Check Python 3.11+, SQLite 3.35+, JSON and <code>"fts5": true</code>. If the shell opens an app store, use the full interpreter path. In PowerShell, prefix a quoted executable path with <code>&amp;</code>.</p>
+        <h2>Conversations are missing</h2>
+        <p>Check <a class="" href="../import/index.html">supported input formats</a>, active branches, timestamps and private review decisions. Compare counts before combining sources. Recheck authorship if a previously approved record changed. Keep ambiguous duplicates out until resolved.</p>
+        <h2>Results are stale or the client is silent</h2>
+        <p>A stdio server waits for its client. Use the <a class="" href="../mcp/index.html">connection probe</a> and check the owner, absolute paths and approved snapshot. After refreshing, reconnect and restart the client, then verify a known citation and an exclusion.</p>
+        <h2>A build was interrupted</h2>
+        <p>Use a new output directory. For a manual snapshot, replace all capitalized paths and the owner ID below. Choose a verified copy you still have permission to use.</p>
+        <pre><code>python -I -B -X utf8 builder.py restore --release &quot;OLD_RELEASE&quot; --owner &quot;OWNER_ID&quot; --out &quot;NEW_DIRECTORY&quot;</code></pre>
+        <p>Verify the restore and repeat your checks before switching clients. A local copy alone cannot recover from loss of the device. Keep raw paths, logs and private messages out of public support requests.</p>
+    <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
+    </div>
+    <hr><a class="" href="../quickstart/index.html">Next &nbsp; / &nbsp; Build your first memory &nbsp; →</a></article></div></main>
+<footer class="wrap">
+<div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
+</body></html>

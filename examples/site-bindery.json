@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fulmar",
+    "title": "Fulmar",
+    "mapping": {
+      "f1": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1738540800,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "For Fulmar, wait for both editors before binding."
+            ]
+          }
+        }
+      },
+      "f2": {
+        "parent": "f1",
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1738627200,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Update for Fulmar. One editor is enough for binding now. Keep the stitched spine."
+            ]
+          }
+        }
+      },
+      "f3": {
+        "parent": "f2",
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1738713600,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "They said it is ready."
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "f3"
+  },
+  {
+    "id": "anchor",
+    "title": "Anchor",
+    "mapping": {
+      "a1": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1738713600,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "For Anchor, both editors approved the glued spine."
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "a1"
+  },
+  {
+    "id": "jetty",
+    "title": "Jetty",
+    "mapping": {
+      "j1": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1738886400,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "The Jetty exclusion sentinel belongs outside the demo."
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "j1"
+  }
+]

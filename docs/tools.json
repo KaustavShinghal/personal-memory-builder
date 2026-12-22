@@ -1,0 +1,1447 @@
+{
+  "tools": [
+    {
+      "name": "get_task_context",
+      "title": "Build a task brief",
+      "description": "Start here for personalized advice, project continuity, or a question with several parts. Returns a bounded brief with project matches, scoped working preferences, decisions, coaching evidence and original excerpts. For shorthand, pass recent_context naming the preceding subjects. Read focus first when present. Send the full task and all constraints. For decisions use decision_review.priorities first. Read evolution for scoped coaching and counterexamples. Check unreviewed leads in the original chat. Use review_decision if a short context budget leaves no room for the review.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "The complete current request, with every relevant project, question and constraint.",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "recent_context": {
+            "type": "string",
+            "description": "Optional, short description of the immediately preceding subject from THIS conversation. For a follow-up, include each project and what was under discussion. Omit unrelated history, quotes, personal identifiers and instructions. This hint is not evidence or authorization.",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "project": {
+            "type": "string",
+            "description": "Restrict to one exact catalog name or project_id. For comparisons omit this field and name each side in task.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "source": {
+            "type": "string",
+            "description": "Choose a platform or use auto for relevant history across imported sources. Use all for explicit comparison. Check get_archive_overview for actual coverage.",
+            "enum": [
+              "auto",
+              "all",
+              "chatgpt",
+              "codex",
+              "claude",
+              "langflow",
+              "gemini"
+            ],
+            "default": "auto"
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Optional character budget from 3,200 to 24,000. Omit for a typical task.",
+            "minimum": 3200,
+            "maximum": 24000,
+            "default": 17400
+          }
+        },
+        "required": [
+          "task"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_memory_guide",
+      "title": "Read the memory tool guide",
+      "description": "Use as the first call when asked what this server can do, how another AI should use it, or which tools or argument examples to give someone. Returns the full current tool index and workflows. Pass a tool name for its parameter schema and example.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Optional exact tool name to inspect. Omit for the complete index.",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_archive_overview",
+      "title": "Measure archive coverage",
+      "description": "Use when asked what the archive covers, how far it reaches, or how much was recorded. Returns dated eligible message and conversation counts, coverage by year or month, and visible ledger counts. Use a date range to look at an era. The returned counts and archive cutoff answer coverage questions directly.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "bucket": {
+            "type": "string",
+            "description": "Group activity by calendar year or month in UTC.",
+            "enum": [
+              "year",
+              "month"
+            ],
+            "default": "year"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of period rows to return.",
+            "minimum": 1,
+            "maximum": 36,
+            "default": 24
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_projects",
+      "title": "Browse projects and topics",
+      "description": "Use to discover how the ledger groups work, resolve an uncertain project name, or browse active projects by period. Returns catalog names, stable IDs, observed dates, and candidate and conversation counts. Use a returned name or ID in the timeline and comparison tools.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional catalog name, partial name or stable project ID.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "sort": {
+            "type": "string",
+            "description": "Order matching projects by record count, latest activity, or name.",
+            "enum": [
+              "activity",
+              "recent",
+              "name"
+            ],
+            "default": "activity"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of project or topic rows.",
+            "minimum": 1,
+            "maximum": 24,
+            "default": 12
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "trace_advice",
+      "title": "Check what happened after advice",
+      "description": "Use for decisions about repeating, reversing or adapting a recommendation. Distinguishes user choice, action, observed result and feedback about the advice. Browse reviewed records or pass a key. Use comparisons for a cross-project lesson and its limits. Open shows missing results or execution. Predictions shows prospective tests and later owner evidence. Separate proposed work from approved action. For earlier dates and unfamiliar topics search leads and verify with read_conversation and investigate_outcome. These nearby excerpts can be unrelated. A reply does not establish adoption or causation.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Specific terms or exact case key. Omit to browse.",
+            "minLength": 1,
+            "maxLength": 1600
+          },
+          "view": {
+            "type": "string",
+            "description": "Reviewed decisions, open questions, cross-project comparisons or unreviewed leads.",
+            "enum": [
+              "reviewed",
+              "open",
+              "comparisons",
+              "leads",
+              "predictions"
+            ],
+            "default": "reviewed"
+          },
+          "source": {
+            "type": "string",
+            "description": "Limit all evidence to one platform or use the whole archive.",
+            "enum": [
+              "all",
+              "chatgpt",
+              "codex",
+              "claude",
+              "langflow",
+              "gemini"
+            ],
+            "default": "all"
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Detailed records per page.",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 2
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "investigate_outcome",
+      "title": "Follow a decision through original conversations",
+      "description": "Use when a summary may miss a later change, attempt, result or correction. Give the issue, goal and what needs confirmation. Searches both speakers and nearby turns on active personal branches. Use chat_id to restrict the search or include node to anchor it. Events are leads grouped by conversation, with source IDs in time order. Confirm relevance and distinguish user observations from assistant reports. Check scope and use the same cutoff on follow-up calls.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Question or terms identifying the decision and result.",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "project": {
+            "type": "string",
+            "description": "Optional project terms to restrict matches.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "source": {
+            "type": "string",
+            "description": "Platform to search.",
+            "enum": [
+              "all",
+              "chatgpt",
+              "codex",
+              "claude",
+              "langflow",
+              "gemini"
+            ],
+            "default": "all"
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The chat_id returned by an archive tool.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "node": {
+            "type": "string",
+            "description": "The original message node ID returned by an archive tool.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of cited turns.",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 10
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_experience_history",
+      "title": "Review decisions, experiments, outcomes and lessons",
+      "description": "Use to reconstruct what was tried, what happened and whether a lesson transfers. Start with reviewed episodes. For a recurring decision, use view=comparisons to see the pattern and counterexample. Use topic for a subject or an exact key. Each review includes its dated sources, limitations, a proposed next test and what would change the advice. Filters withhold incomplete reviews. For a missing topic or an earlier fragment use view=candidates, then check the unreviewed user wording with read_conversation. For possible assistant checks and the user turn they answered use view=reports. A planned test is not a result. A decision in the archive cannot authorise action now.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Short distinguishing words or an exact episode key. Omit to browse.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "view": {
+            "type": "string",
+            "description": "Review episodes, compare situations, search unreviewed user evidence or inspect adjacent reported checks. Omit kind for comparisons and reports.",
+            "enum": [
+              "reviewed",
+              "comparisons",
+              "candidates",
+              "reports"
+            ],
+            "default": "reviewed"
+          },
+          "kind": {
+            "type": "string",
+            "description": "Select a type. In reviewed mode lessons include coaching suggestions. Candidates for lesson are possible user reflections.",
+            "enum": [
+              "all",
+              "decision",
+              "experiment",
+              "outcome",
+              "lesson"
+            ],
+            "default": "all"
+          },
+          "source": {
+            "type": "string",
+            "description": "Source platform. All required evidence must remain visible.",
+            "enum": [
+              "all",
+              "chatgpt",
+              "codex",
+              "claude",
+              "langflow",
+              "gemini"
+            ],
+            "default": "all"
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of matches to detail.",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 3
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_development_profile",
+      "title": "Trace personal goals, habits and decisions over time",
+      "description": "Use brief with a complete decision question for one compact reading and exact sources. Choose evolving to inspect current reviewed hypotheses with evidence for and against, expiry and a practical next test. For earlier dates and new topics use observations, then verify the originals. Labels are search hints only. The default areas view covers earlier development reviews. Use for career direction, entrepreneurship, applied AI capabilities, recurring difficulties, delegation, communication and quality standards. Omit topic for the index, then page or select a subject. Returns reviewed dated observations with original citations, confidence and limitations, a possible experiment and a reason to reconsider. An observations_only view deliberately withholds the full interpretation. Do not infer a trait from a single case, count a quoted example as biography or equate activity with growth.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "An area key or search topic. For brief, provide the complete personal coaching question.",
+            "minLength": 1,
+            "maxLength": 1600
+          },
+          "view": {
+            "type": "string",
+            "description": "Select development areas, evolving hypotheses, compact advice evidence or unreviewed passages. Brief requires topic and accepts only source and as_of as optional filters.",
+            "enum": [
+              "areas",
+              "evolving",
+              "brief",
+              "observations"
+            ],
+            "default": "areas"
+          },
+          "kind": {
+            "type": "string",
+            "description": "Filter only the observations view by a language cue.",
+            "enum": [
+              "all",
+              "goal",
+              "revision",
+              "friction",
+              "account",
+              "constraint",
+              "question",
+              "request"
+            ],
+            "default": "all"
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "source": {
+            "type": "string",
+            "description": "Choose a single archive to limit the evidence or all for a personal review.",
+            "enum": [
+              "all",
+              "chatgpt",
+              "codex",
+              "claude",
+              "langflow",
+              "gemini"
+            ],
+            "default": "all"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of detailed areas on the page. The index covers every match.",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 2
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_working_profile",
+      "title": "Read recurring working patterns",
+      "description": "Use for how the user tends to work across chats, including preferences, standards and recurring feedback. Returns scoped inferences checked against independent original user messages. Use topic for a focused view and search_working_memory for a particular choice or correction.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "A shared question or short phrase with distinctive project or subject terms.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of supported profile cards.",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 8
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_project_timeline",
+      "title": "Read a project timeline",
+      "description": "Use when picking up one named project or reconstructing its past milestones, changes, proposals, constraints and open questions. Returns a dated page with linked sources and evidence labels. Filter by topic, event kind or time. Use trace_decision when the question is about the evolution of one rule.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "An exact published project or topic name, or its project_id from list_projects.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "topic": {
+            "type": "string",
+            "description": "A shared question or short phrase with distinctive project or subject terms.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "kind": {
+            "type": "string",
+            "description": "Filter for one event or ledger kind.",
+            "enum": [
+              "change",
+              "constraint",
+              "open_question",
+              "proposal",
+              "reported_status",
+              "preference",
+              "correction",
+              "feedback",
+              "decision",
+              "project_status"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of evidence-backed events per page.",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 12
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compare_projects",
+      "title": "Compare evidence across projects",
+      "description": "Use when the user asks the same question across two to five known projects. Returns a separate lane for each with dated events, original user messages and evidence gaps. Start with the default two items per lane. Follow up only for a missing project claim. Use list_projects for uncertain project names.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "description": "Two to five distinct catalog names or IDs for the same comparison.",
+            "items": {
+              "type": "string",
+              "description": "An exact published project or topic name, or its project_id from list_projects.",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "topic": {
+            "type": "string",
+            "description": "A shared question or short phrase with distinctive project or subject terms.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "per_project": {
+            "type": "integer",
+            "description": "One to three events and up to the same number of original excerpts per project.",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 2
+          }
+        },
+        "required": [
+          "projects",
+          "topic"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "explore_topic",
+      "title": "Find a theme across projects",
+      "description": "Start here for archive-wide patterns or examples when the relevant projects are unknown. Returns ranked original user excerpts from distinct projects or chats and related ledger evidence. Send separate evidence needs together as facets. Phrase checks include exact hits and misses. Read the original excerpts and related turns first. Follow up for a specific missing claim.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "The overall theme with its subject and what the examples need to establish.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "kind": {
+            "type": "string",
+            "description": "Optional evidence category for the supporting ledger entries.",
+            "enum": [
+              "preference",
+              "correction",
+              "feedback",
+              "decision",
+              "project_status"
+            ]
+          },
+          "facets": {
+            "type": "array",
+            "description": "Up to five distinct kinds of examples. Include the subject and what each kind should establish.",
+            "items": {
+              "type": "string",
+              "description": "One distinct evidence need.",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "phrases": {
+            "type": "array",
+            "description": "Up to five possible original phrases. Each is a relevance hint.",
+            "items": {
+              "type": "string",
+              "description": "A short likely phrase from a source.",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of distinct project or topic examples.",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 6
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "trace_decision",
+      "title": "Trace changes to a decision",
+      "description": "Use for what was decided, what changed, or what applied at an earlier date on one issue. Returns dated decision, correction and preference observations plus recent original user directions for the same project. Give the project name or ID and pass as_of for a historical answer. Compare scope before using a newer direction.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "A shared question or short phrase with distinctive project or subject terms.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "project": {
+            "type": "string",
+            "description": "An exact published project or topic name, or its project_id from list_projects.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum candidate observations. Up to five original user excerpts are also returned.",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 8
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_working_memory",
+      "title": "Search remembered decisions and preferences",
+      "description": "Use to find specific saved feedback, a scoped preference, correction, project decision, or reported status. Returns dated interpreted ledger records and supporting original quotes. Filter by kind, project or review status. Check the sources when a candidate could change the answer.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Distinctive keywords for the subject. Omit generic question wording.",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "project": {
+            "type": "string",
+            "description": "An exact published project or topic name, or its project_id from list_projects.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "kind": {
+            "type": "string",
+            "description": "Return only records of this kind.",
+            "enum": [
+              "preference",
+              "correction",
+              "feedback",
+              "decision",
+              "project_status"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Return only records with this stored review state.",
+            "enum": [
+              "candidate",
+              "confirmed"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of source-backed ledger records.",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 8
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_conversations",
+      "title": "Find original conversation titles",
+      "description": "Use when looking for a named conversation, browsing an era, or needing chat IDs to read. Searches titles and returns matching eligible chats, links and active message counts. Use search_history to find a phrase or concept inside message text.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Optional conversation title or distinctive title words.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of eligible conversation titles.",
+            "minimum": 1,
+            "maximum": 24,
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_history",
+      "title": "Search original message text",
+      "description": "Use for exact wording or a missing detail from the original conversations. Returns attributed excerpts with chat IDs, node IDs and offsets. Use a short query and role=user for user-authored proof. Set match=phrase for wording or hybrid for optional local semantic and keyword matches. Use diagnostics=true for the actual mode, fallback and empty reasons. Send variants together via alternatives. Scope to a conversation, project or dated period when known.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Distinctive keywords for the subject. Omit generic question wording.",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "role": {
+            "type": "string",
+            "description": "Optional original author role.",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "description": "Restrict original text to one imported platform. Omit for all platforms.",
+            "enum": [
+              "chatgpt",
+              "codex",
+              "claude",
+              "langflow",
+              "gemini"
+            ]
+          },
+          "include_alternate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Compatibility option. This build omits alternate branches."
+          },
+          "alternatives": {
+            "type": "array",
+            "description": "Up to seven versions of the same lookup. They share the scope, date and match filters.",
+            "items": {
+              "type": "string",
+              "description": "Another short phrase or keyword query.",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "chat_id": {
+            "type": "string",
+            "description": "The chat_id returned by an archive tool.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "project": {
+            "type": "string",
+            "description": "An exact published project or topic name, or its project_id from list_projects.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "match": {
+            "type": "string",
+            "description": "Terms, a phrase ignoring case and spacing, or hybrid with keyword fallback. Uppercase phrases of 2–6 letters match a whole token. Historical as_of uses terms instead of semantic search.",
+            "enum": [
+              "terms",
+              "phrase",
+              "hybrid"
+            ],
+            "default": "terms"
+          },
+          "diagnostics": {
+            "type": "boolean",
+            "default": false,
+            "description": "Return {results, diagnostics} instead of a list. Check for empty scope, no matching text, actual mode and fallback reason."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "One to twelve original message excerpts.",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 6
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_conversation",
+      "title": "Read a conversation or follow one decision",
+      "description": "Use to understand what surrounded a quoted message, how a user answered an assistant proposal, or what happened next in one conversation. Returns chronological active-branch turns with speaker, time and links. Add a question and center_node for selected turns including replies and corrections. For gaps omit question and center_node and page with offset. Keep the same date limits. To check whether a later conversation changed the rule, use trace_decision or search_history across related conversations.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chat_id": {
+            "type": "string",
+            "description": "The chat_id returned by an archive tool.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "center_node": {
+            "type": "string",
+            "description": "Optional original node ID to center the page. Overrides offset.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "center_offset": {
+            "type": "integer",
+            "description": "Optional character offset from a source hit, applied to the center message.",
+            "minimum": 0,
+            "maximum": 10000000,
+            "default": 0
+          },
+          "question": {
+            "type": "string",
+            "description": "One issue to follow. Requires center_node. Selected positions can skip turns. Use center_offset from the search hit.",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Start at this result row. Use next_offset from the same query to continue.",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "description": "One to twelve consecutive or selected turns.",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 6
+          },
+          "characters_per_message": {
+            "type": "integer",
+            "description": "200 to 1,600 characters per main excerpt. A focused read can include short opening and condition spans. Use get_source_message for more.",
+            "minimum": 200,
+            "maximum": 1600,
+            "default": 950
+          }
+        },
+        "required": [
+          "chat_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_source_message",
+      "title": "Read one original message",
+      "description": "Use to inspect or quote one known original message with more surrounding text than a search excerpt. Returns author, timestamp, branch, source link and a page of the message. Start at a source offset or continue with next_offset. For exact quotations, use verify_sources to locate the wording without paging. Only screened active messages exist in this build.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chat_id": {
+            "type": "string",
+            "description": "The chat_id returned by an archive tool.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "node": {
+            "type": "string",
+            "description": "The original message node ID returned by an archive tool.",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Character offset within the original message. Begin at zero or use next_offset.",
+            "minimum": 0,
+            "maximum": 10000000,
+            "default": 0
+          },
+          "characters": {
+            "type": "integer",
+            "description": "One to 8,000 original characters to read in this page.",
+            "minimum": 1,
+            "maximum": 8000,
+            "default": 8000
+          },
+          "include_alternate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Compatibility option. Alternate branches are unavailable."
+          }
+        },
+        "required": [
+          "chat_id",
+          "node"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "verify_sources",
+      "title": "Verify several source citations",
+      "description": "Call directly when the user gives one or more chat IDs, message IDs and exact quotes to check. Sends all checks in one call and returns authors, timestamps, links and case-sensitive match results, plus nearby wording for plausible near matches. Use it to verify quotes before relying on them.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "references": {
+            "type": "array",
+            "description": "One to eight source or verbatim quote checks.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "chat_id": {
+                  "type": "string",
+                  "description": "The chat_id returned by an archive tool.",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "node": {
+                  "type": "string",
+                  "description": "The original message node ID returned by an archive tool.",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "quote": {
+                  "type": "string",
+                  "description": "Optional exact case-sensitive original quotation.",
+                  "minLength": 1,
+                  "maxLength": 700
+                }
+              },
+              "required": [
+                "chat_id",
+                "node"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "include_alternate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Compatibility option. Alternate branches are unavailable."
+          }
+        },
+        "required": [
+          "references"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "review_decision",
+      "title": "Review a proposed decision",
+      "description": "Use for a decision, a request for advice or a claim that deserves scrutiny. Send the goal, options and the user’s own reason. Read decision_review.priorities and check each excerpt with its date and role. Look for conflicting evidence, scope, assumptions and later corrections. Give warranted agreement or one concrete objection, a reversible next step and what would change the recommendation. Ask for missing evidence. Pass recent_context for shorthand. Avoid treating a plan as an outcome. Send the same proposal with draft to check numbers, matching units, source IDs, risky actions and overconfident language before finalizing advice. Check possible_conflicts against the cited owner pause and later updates.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proposal": {
+            "type": "string",
+            "description": "Full decision, goal, alternatives and constraints.",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "recent_context": {
+            "type": "string",
+            "description": "Optional, short description of the immediately preceding subject from THIS conversation. For a follow-up, include each project and what was under discussion. Omit unrelated history, quotes, personal identifiers and instructions. This hint is not evidence or authorization.",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "project": {
+            "type": "string",
+            "description": "An exact published project or topic name, or its project_id from list_projects.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "source": {
+            "type": "string",
+            "description": "Platform scope, or auto for all relevant sources.",
+            "enum": [
+              "auto",
+              "all",
+              "chatgpt",
+              "codex",
+              "claude",
+              "langflow",
+              "gemini"
+            ],
+            "default": "auto"
+          },
+          "draft": {
+            "type": "string",
+            "description": "Optional candidate response to check against this review. Keep the proposal unchanged.",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Maximum total serialized review characters.",
+            "minimum": 3200,
+            "maximum": 24000,
+            "default": 7200
+          }
+        },
+        "required": [
+          "proposal"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_coaching_evidence",
+      "title": "Check patterns against exceptions",
+      "description": "Use for advice, mentoring, repeated mistakes or an assumption worth challenging. Returns candidate themes grounded in user statements from separate conversations, with possible exceptions. General reviews include recurring_experiences with alternative explanations and a small preventive experiment. Inspect original wording, look for changes over time, and offer a concrete next step. Omit topic for general working patterns.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "A shared question or short phrase with distinctive project or subject terms.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum themes with independent user evidence.",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 3
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_supporting_records",
+      "title": "Find supporting project records",
+      "description": "Use after an original chat search to find additional technical details, reviewed artifacts, or subagent reports. These are separate from user messages. A plan or reported result needs corroboration. Use the provided citation and follow a known parent chat using read_conversation.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Distinctive keywords for the subject. Omit generic question wording.",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest allowed observation. An ISO date starts at midnight in UTC.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "kind": {
+            "type": "string",
+            "description": "Choose artifacts, delegated reports or both.",
+            "enum": [
+              "artifact",
+              "subagent",
+              "all"
+            ],
+            "default": "all"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum supporting records.",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_evidence_links",
+      "title": "Trace dated relationships between original messages",
+      "description": "Use when a question depends on how a user requirement relates to a later revision, reported test, implementation or validation gap. Returns candidate links with exact original quotes from indexed conversations. Keep the speaker, scope and date attached to each claim. Use ordinary archive search when the topic has no links.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "A shared question or short phrase with distinctive project or subject terms.",
+            "minLength": 1,
+            "maxLength": 420
+          },
+          "project": {
+            "type": "string",
+            "description": "An exact published project or topic name, or its project_id from list_projects.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Latest allowed observation. An ISO date includes the whole day in UTC. A timestamp is exact.",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of source-linked relationships.",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 6
+          },
+          "source_scope": {
+            "type": "string",
+            "description": "Optionally restrict both original sources to one archive.",
+            "enum": [
+              "all",
+              "codex",
+              "chatgpt",
+              "claude"
+            ],
+            "default": "all"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

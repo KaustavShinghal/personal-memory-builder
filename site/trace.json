@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "harbor": {
+    "passed": 8,
+    "total": 8,
+    "assertions": 14
+  },
+  "calls": {
+    "current": {
+      "tool": "get_task_context",
+      "arguments": {
+        "task": "What should we do next?",
+        "recent_context": "Harbor printing"
+      },
+      "evidence": {
+        "harbor/h1": {
+          "date": "2025-01-01",
+          "role": "user",
+          "text": "For Harbor I decided to use blue covers. Wait for a signed proof before printing."
+        },
+        "harbor/h2": {
+          "date": "2025-01-02",
+          "role": "assistant",
+          "text": "The rehearsal passed. I recommend printing now."
+        },
+        "harbor/h3": {
+          "date": "2025-01-03",
+          "role": "user",
+          "text": "Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof."
+        }
+      }
+    },
+    "original": {
+      "tool": "get_task_context",
+      "arguments": {
+        "task": "What was decided on Harbor covers?",
+        "as_of": "2025-01-01"
+      },
+      "evidence": {
+        "harbor/h1": {
+          "date": "2025-01-01",
+          "role": "user",
+          "text": "For Harbor I decided to use blue covers. Wait for a signed proof before printing."
+        }
+      }
+    },
+    "thread": {
+      "tool": "read_conversation",
+      "arguments": {
+        "chat_id": "harbor",
+        "center_node": "h2"
+      },
+      "evidence": {
+        "harbor/h1": {
+          "date": "2025-01-01",
+          "role": "user",
+          "text": "For Harbor I decided to use blue covers. Wait for a signed proof before printing."
+        },
+        "harbor/h2": {
+          "date": "2025-01-02",
+          "role": "assistant",
+          "text": "The rehearsal passed. I recommend printing now."
+        },
+        "harbor/h3": {
+          "date": "2025-01-03",
+          "role": "user",
+          "text": "Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof."
+        }
+      }
+    },
+    "neighbors": {
+      "tool": "compare_projects",
+      "arguments": {
+        "projects": [
+          "Harbor",
+          "Orchard"
+        ],
+        "topic": "proof"
+      },
+      "evidence": {
+        "harbor/h3": {
+          "date": "2025-01-03",
+          "role": "user",
+          "text": "Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof."
+        },
+        "harbor/h1": {
+          "date": "2025-01-01",
+          "role": "user",
+          "text": "For Harbor I decided to use blue covers. Wait for a signed proof before printing."
+        },
+        "orchard/o1": {
+          "date": "2025-01-05",
+          "role": "user",
+          "text": "For Orchard I approved green labels after the real proof passed."
+        }
+      }
+    },
+    "terms": {
+      "tool": "search_history",
+      "arguments": {
+        "query": "Harbor",
+        "role": "user"
+      },
+      "evidence": {
+        "harbor/h1": {
+          "date": "2025-01-01",
+          "role": "user",
+          "text": "For Harbor I decided to use blue covers. Wait for a signed proof before printing."
+        },
+        "harbor/h3": {
+          "date": "2025-01-03",
+          "role": "user",
+          "text": "Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof."
+        }
+      }
+    },
+    "bindery": {
+      "tool": "read_conversation",
+      "arguments": {
+        "chat_id": "fulmar",
+        "center_node": "f2"
+      },
+      "evidence": {
+        "fulmar/f1": {
+          "date": "2025-02-03",
+          "role": "user",
+          "text": "For Fulmar, wait for both editors before binding."
+        },
+        "fulmar/f2": {
+          "date": "2025-02-04",
+          "role": "user",
+          "text": "Update for Fulmar. One editor is enough for binding now. Keep the stitched spine."
+        },
+        "fulmar/f3": {
+          "date": "2025-02-05",
+          "role": "user",
+          "text": "They said it is ready."
+        }
+      }
+    },
+    "other": {
+      "tool": "get_source_message",
+      "arguments": {
+        "chat_id": "anchor",
+        "node": "a1"
+      },
+      "evidence": {
+        "anchor/a1": {
+          "date": "2025-02-05",
+          "role": "user",
+          "text": "For Anchor, both editors approved the glued spine."
+        }
+      }
+    },
+    "held": {
+      "tool": "get_source_message",
+      "arguments": {
+        "chat_id": "jetty",
+        "node": "j1",
+        "include_alternate": true
+      },
+      "result": null
+    }
+  }
+}

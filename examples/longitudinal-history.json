@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cedar",
+    "title": "Cedar",
+    "current_node": "u1",
+    "mapping": {
+      "u1": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1704067200,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "I prefer a physical proof before approving a large batch of invitations."
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "maple",
+    "title": "Maple",
+    "current_node": "u2",
+    "mapping": {
+      "u2": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1707523200,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "I checked a sample print before I ordered the full run of labels."
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "birch",
+    "title": "Birch",
+    "current_node": "u3",
+    "mapping": {
+      "u3": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1707609600,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "For a small run of internal notes I approved a preview instead of a physical sample."
+            ]
+          }
+        }
+      }
+    }
+  }
+]

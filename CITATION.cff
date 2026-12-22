@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this release. For the historical study, cite the preferred paper."
+title: "Personal Memory Builder"
+type: software
+authors:
+  - family-names: Shinghal
+    given-names: Kaustav
+    orcid: "https://orcid.org/0009-0006-8335-4833"
+version: "1.0.0"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "Building a Personal AI Memory System from Thousands of Conversations"
+  authors:
+    - family-names: Shinghal
+      given-names: Kaustav
+      orcid: "https://orcid.org/0009-0006-8335-4833"
+  year: 2026
+  doi: "10.5281/zenodo.25495763"
+  url: "https://doi.org/10.5281/zenodo.25495763"
+  publisher:
+    name: Zenodo

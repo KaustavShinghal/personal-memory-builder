@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "tools": 23,
+  "sources": [
+    "chatgpt",
+    "claude",
+    "codex"
+  ],
+  "license": "Apache-2.0",
+  "transport": "stdio",
+  "requires": "Python 3.11+ with SQLite 3.35+, FTS5 and JSON",
+  "network": "No network required by local core. A connected client can transmit retrieved excerpts.",
+  "storage": "Plaintext files outside this repository",
+  "environment": "Windows 11 x64, Python 3.12.14, SQLite 3.53.1, synthetic data",
+  "features": [
+    {
+      "id": "chatgpt",
+      "status": "tested",
+      "scope": "ChatGPT account JSON and ZIP shards, active path",
+      "limit": "Text only. Missing branch withheld.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_adapters.py",
+      "evidence": "docs/DATA_INGESTION.md"
+    },
+    {
+      "id": "claude",
+      "status": "tested",
+      "scope": "Claude account export JSON and ZIP",
+      "limit": "Not Claude Code. Unique latest leaf is an estimate.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_adapters.py",
+      "evidence": "docs/DATA_INGESTION.md"
+    },
+    {
+      "id": "codex",
+      "status": "tested",
+      "scope": "Codex rollout JSONL and ZIP",
+      "limit": "Unclear visibility, tools and intermediate work omitted.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_adapters.py",
+      "evidence": "docs/DATA_INGESTION.md"
+    },
+    {
+      "id": "review",
+      "status": "tested",
+      "scope": "Explicit selection, changes, exclusions and private rebuilds",
+      "limit": "Identity needs owner confirmation. Local files are plaintext.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_guided.py",
+      "evidence": "docs/GUIDED.md"
+    },
+    {
+      "id": "search",
+      "status": "tested",
+      "scope": "Local SQLite full-text search, historical questions and dated originals",
+      "limit": "Heuristics can miss relevant messages.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_reader.py",
+      "evidence": "docs/RETRIEVAL.md"
+    },
+    {
+      "id": "hybrid",
+      "status": "experimental",
+      "scope": "Optional local vector ranking over screened turns",
+      "limit": "No weights included. Encoder simulated in tests. Lexical fallback without assets.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_reader.py",
+      "evidence": "docs/RETRIEVAL.md"
+    },
+    {
+      "id": "coaching",
+      "status": "tested",
+      "scope": "Reviewable claims, changing decisions, exceptions and outcomes",
+      "limit": "Requires review. English cues are approximate.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_coaching.py",
+      "evidence": "docs/INTELLIGENCE_ENGINE.md"
+    },
+    {
+      "id": "mcp",
+      "status": "tested",
+      "scope": "23 read-only tools over local stdio",
+      "limit": "A client can access the whole approved snapshot. No remote host.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_stdio.py",
+      "evidence": "docs/MCP_SERVER.md"
+    },
+    {
+      "id": "clients",
+      "status": "Codex tested, Claude Code protocol only",
+      "scope": "Generate Codex and Claude Code project configurations",
+      "limit": "Codex CLI 0.179.0 app-server, synthetic calls only. No model turn. Claude Code application untested. A client can send excerpts to its provider.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_guided.py",
+      "evidence": "docs/GUIDED.md"
+    },
+    {
+      "id": "recovery",
+      "status": "tested",
+      "scope": "Verify and restore a snapshot separately",
+      "limit": "No keys or automatic encrypted backup. Restore does not restore a client grant.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_pipeline.py",
+      "evidence": "docs/MAINTENANCE.md"
+    },
+    {
+      "id": "enrichment",
+      "status": "experimental",
+      "scope": "Preview and reconcile selected records offline",
+      "limit": "No submission. Tested with fictional responses only.",
+      "check": "python -B -X utf8 -m unittest discover -s tests -p test_enrichment.py",
+      "evidence": "docs/EMBEDDINGS_AND_EXTRACTION.md"
+    },
+    {
+      "id": "host",
+      "status": "excluded",
+      "scope": "Remote ChatGPT access and unattended hosting",
+      "limit": "Requires separately secured hosting. This package has no remote server.",
+      "check": "See deployment limits",
+      "evidence": "docs/DEPLOYMENT.md"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "bindings": null,
+  "events": {
+    "cedar": {
+      "status": "reviewed",
+      "chat_id": "cedar",
+      "node": "u1",
+      "quote": "I prefer a physical proof before approving a large batch of invitations."
+    },
+    "maple": {
+      "status": "reviewed",
+      "chat_id": "maple",
+      "node": "u2",
+      "quote": "I checked a sample print before I ordered the full run of labels."
+    },
+    "birch": {
+      "status": "reviewed",
+      "chat_id": "birch",
+      "node": "u3",
+      "quote": "For a small run of internal notes I approved a preview instead of a physical sample."
+    }
+  },
+  "evolution": {
+    "events": {
+      "cedar": {
+        "kind": "account"
+      },
+      "maple": {
+        "kind": "account"
+      },
+      "birch": {
+        "kind": "account"
+      }
+    },
+    "tracks": [
+      {
+        "key": "proofs",
+        "type": "preference",
+        "versions": [
+          {
+            "subject": "Physical checks before print runs",
+            "interpretation": "Physical samples may be most useful for larger print commitments.",
+            "experiment": "Record print defects by run size for the next two jobs.",
+            "reconsider": "Revisit if large jobs repeatedly succeed without a sample.",
+            "status": "tentative",
+            "scope": "Print jobs",
+            "terms": [
+              "print proof",
+              "physical checks"
+            ],
+            "basis": "Two independent print decisions on different dates.",
+            "alternative": "The supplier may have required a sample.",
+            "when": "Before committing to a large batch.",
+            "open": "The cost of sampling has not been measured.",
+            "support": [
+              "cedar",
+              "maple"
+            ],
+            "limits": [
+              "birch"
+            ],
+            "reviewed": "2024-02-12",
+            "expires": "2030-02-12"
+          }
+        ]
+      }
+    ]
+  },
+  "development": {
+    "events": {
+      "cedar": {
+        "kind": "account"
+      },
+      "maple": {
+        "kind": "account"
+      },
+      "birch": {
+        "kind": "account"
+      }
+    },
+    "areas": [
+      {
+        "subject": "Physical checks before print runs",
+        "interpretation": "Physical samples may be most useful for larger print commitments.",
+        "experiment": "Record print defects by run size for the next two jobs.",
+        "reconsider": "Revisit if large jobs repeatedly succeed without a sample.",
+        "review_status": "reviewed",
+        "key": "print_review",
+        "terms": [
+          "print",
+          "sample"
+        ],
+        "confidence": "moderate",
+        "why": "The print runs were different jobs.",
+        "caveat": "Small internal print runs can follow another rule.",
+        "evidence": [
+          "cedar",
+          "maple",
+          "birch"
+        ],
+        "limits": [
+          "birch"
+        ]
+      }
+    ]
+  }
+}

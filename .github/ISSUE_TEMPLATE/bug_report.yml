@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible issue using invented data
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only the fictional demo or your own invented fixture. Never include exports, memory databases, private logs, client configurations, real message identifiers, personal filenames, recovery material or credentials. For a disclosure or safety concern, follow SECURITY.md privately.
+  - type: input
+    id: version
+    attributes:
+      label: Personal Memory Builder version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, SQLite, and client version where applicable. Omit usernames and paths.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Safe steps to reproduce
+      description: Use invented dialogue and sample paths. Include the relevant command.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+      description: Describe the difference, including whether a protocol probe or the fictional demo succeeded.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data privacy
+      options:
+        - label: I checked that this report contains only invented or non-sensitive information.
+          required: true

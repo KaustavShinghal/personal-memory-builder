@@ -1,0 +1,169 @@
+{
+  "bindings": null,
+  "events": {
+    "harbor_choice": {
+      "status": "reviewed",
+      "chat_id": "harbor",
+      "node": "h1",
+      "quote": "For Harbor I decided to use blue covers. Wait for a signed proof before printing."
+    },
+    "harbor_advice": {
+      "status": "reviewed",
+      "chat_id": "harbor",
+      "node": "h2",
+      "quote": "The rehearsal passed. I recommend printing now."
+    },
+    "harbor_correction": {
+      "status": "reviewed",
+      "chat_id": "harbor",
+      "node": "h3",
+      "quote": "Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof."
+    },
+    "orchard_result": {
+      "status": "reviewed",
+      "chat_id": "orchard",
+      "node": "o1",
+      "quote": "For Orchard I approved green labels after the real proof passed."
+    }
+  },
+  "experience": {
+    "episodes": [
+      {
+        "review_status": "reviewed",
+        "key": "harbor-print",
+        "subject": "Harbor print decision",
+        "terms": [
+          "Harbor",
+          "print proof"
+        ],
+        "lesson": "Separate a rehearsal from the actual print result.",
+        "limit": "A report does not establish the cause of the failure.",
+        "test": "Check a signed proof before printing.",
+        "reconsider": "Reconsider if the owner changes the requirement.",
+        "related": [],
+        "points": [
+          {
+            "event": "harbor_choice",
+            "kind": "decision",
+            "state": "chosen"
+          },
+          {
+            "event": "harbor_advice",
+            "kind": "outcome",
+            "state": "assistant_report"
+          },
+          {
+            "event": "harbor_correction",
+            "kind": "outcome",
+            "state": "user_correction"
+          }
+        ]
+      },
+      {
+        "review_status": "reviewed",
+        "key": "orchard-label",
+        "subject": "Orchard label decision",
+        "terms": [
+          "Orchard",
+          "green labels"
+        ],
+        "lesson": "Record the actual proof outcome.",
+        "limit": "This is the owner report.",
+        "test": "Check the original proof.",
+        "reconsider": "Reconsider if the owner reports a later change.",
+        "related": [],
+        "points": [
+          {
+            "event": "orchard_result",
+            "kind": "outcome",
+            "state": "user_report"
+          }
+        ]
+      }
+    ]
+  },
+  "decisions": {
+    "cases": [
+      {
+        "review_status": "reviewed",
+        "key": "harbor_print",
+        "terms": [
+          "Harbor",
+          "printing"
+        ],
+        "subject": "Harbor printing",
+        "scope": "Harbor cover printing",
+        "finding": "The owner changed the cover color and reported that the real print failed.",
+        "limit": "The rehearsal is not the real print outcome.",
+        "next_check": "Wait for a signed proof.",
+        "change_course_if": "The owner changes the proof requirement.",
+        "choice": "modified",
+        "execution": "unconfirmed",
+        "result": "setback",
+        "assessment": "unknown",
+        "reviewed": "2025-01-06",
+        "events": [
+          {
+            "event": "harbor_choice",
+            "stage": "choice"
+          },
+          {
+            "event": "harbor_advice",
+            "stage": "advice"
+          },
+          {
+            "event": "harbor_correction",
+            "stage": "observation"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "projects": [
+      {
+        "review_status": "reviewed",
+        "key": "harbor",
+        "name": "Harbor printing",
+        "question": "What should happen before printing?",
+        "test": "Check for a signed proof.",
+        "reconsider": "Recheck any later owner correction.",
+        "aliases": [
+          "Harbor"
+        ],
+        "objectives": [
+          "cover printing"
+        ],
+        "reviewed": "2025-01-06",
+        "expires": "2030-01-06",
+        "events": [
+          {
+            "event": "harbor_choice",
+            "stage": "choice"
+          },
+          {
+            "event": "harbor_advice",
+            "stage": "advice"
+          },
+          {
+            "event": "harbor_correction",
+            "stage": "correction"
+          }
+        ],
+        "distinctions": [
+          {
+            "text": "The rehearsal passed, while the owner reported the real print failed.",
+            "refs": [
+              2,
+              3
+            ],
+            "topics": [
+              "proof",
+              "printing"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

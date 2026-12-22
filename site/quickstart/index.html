@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Build your first memory · Personal Memory Builder</title>
+<meta name="description" content="Run the fictional example, then review your own exports offline.">
+<meta property="og:type" content="website"><meta property="og:title" content="Build your first memory · Personal Memory Builder">
+<meta property="og:description" content="Run the fictional example, then review your own exports offline."><meta property="og:image" content="../assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<nav aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+</header>
+<main id="main"><div class="wrap reading">
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="selected" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">01 &nbsp; / &nbsp; quickstart &nbsp; / &nbsp; v1.0.0</span><h1>Build your first memory</h1>
+    <p>Start with the fictional Harbor archive. The local core needs no API key, model download or paid service.</p>
+        <h2>1. Check the interpreter</h2>
+        <p>Extract the source package and open a terminal in the folder containing <code>builder.py</code>. Use Python 3.11 or later with SQLite 3.35+, JSON and FTS5. Replace <code>python</code> with your interpreter command if necessary.</p>
+        <pre><code>python -I -B -X utf8 builder.py doctor</code></pre>
+        <p>Check for <code>"fts5": true</code> and 23 tools. If this fails, <a class="" href="../troubleshooting/index.html">check the interpreter</a> first.</p>
+        <h2>2. Recover a correction</h2><pre><code>python -I -B -X utf8 builder.py demo</code></pre>
+        <p>Look for Harbor and a reference to <code>h3</code>. Open the <a class="" href="../demo/index.html">fictional replay</a> and compare the earlier instruction. Here is the original correction.</p>
+        <blockquote>“Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof.”</blockquote>
+        <h2>3. Review your own files</h2>
+        <p>Choose <a class="" href="../import/index.html">supported exports</a> you have permission to process. Use a new, private location outside the project and outside synced folders. Check the <a class="" href="../privacy/index.html">privacy guide</a> before starting.</p>
+        <pre><code>python -I -B -X utf8 builder.py setup</code></pre>
+        <p>Follow the local prompts. The first inventory starts with no approvals. Use <code>v 1</code> to inspect the first row. If it belongs to this owner and the whole chat can be included, use <code>a 1</code>. Hold uncertain chats. Press <code>b</code> to check totals, then type <code>build</code> only when ready.</p>
+        <h2>4. Verify a source</h2><p>Replace <code>PRIVATE_HOME</code> with the absolute path you chose.</p>
+        <pre><code>python -I -B -X utf8 builder.py check --home &quot;PRIVATE_HOME&quot; --search</code></pre>
+        <p>Type an exact phrase from an owner message. Check the speaker, date and wording. Verify a withheld example stays out before <a class="" href="../mcp/index.html">connecting a client</a>.</p>
+        <h2>Working with an assistant?</h2>
+        <p>Use this prompt only in a tool you trust to run local commands. An assistant with file access may see more than its memory connection exposes.</p>
+        <pre><code>Read START_HERE.md. Run doctor and the fictional demo. Show the dated Harbor correction and explain what still needs approval. Stop before opening my files or connecting a client.</code></pre>
+    <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
+    </div>
+    <hr><a class="" href="../import/index.html">Next &nbsp; / &nbsp; Which exports can I use? &nbsp; →</a></article></div></main>
+<footer class="wrap">
+<div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
+</body></html>

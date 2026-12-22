@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a bounded improvement
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: Please use invented examples. Keep personal exports, raw logs and real source identifiers out of public issues.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to accomplish?
+      description: Describe the job in everyday language.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Current workflow and proposed improvement
+      description: Include format or client details if known, and an invented example if helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How would you verify it?
+      description: Expected behavior, privacy boundaries, or a simple acceptance case.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data privacy
+      options:
+        - label: This request contains no private archives, credentials, or confidential examples.
+          required: true

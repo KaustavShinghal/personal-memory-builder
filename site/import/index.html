@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Which exports can I use? · Personal Memory Builder</title>
+<meta name="description" content="Combine supported ChatGPT, Claude and Codex text in one local index.">
+<meta property="og:type" content="website"><meta property="og:title" content="Which exports can I use? · Personal Memory Builder">
+<meta property="og:description" content="Combine supported ChatGPT, Claude and Codex text in one local index."><meta property="og:image" content="../assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<nav aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+</header>
+<main id="main"><div class="wrap reading">
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="selected" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">02 &nbsp; / &nbsp; import &nbsp; / &nbsp; v1.0.0</span><h1>Which exports can I use?</h1>
+    <p>Choose your local export files during <a class="" href="../quickstart/index.html">guided setup</a>. Use one owner per index. Keep the originals unchanged and review skipped records before you rely on the result.</p>
+        <h2>ChatGPT</h2>
+        <p>Select a conversation JSON list or a ZIP containing <code>conversations.json</code> or numbered <code>conversations-*.json</code> shards. The reader follows the active branch back from <code>current_node</code>. Missing paths, hidden turns and alternate replies can account for gaps.</p>
+        <h2>Claude</h2>
+        <p>Use account-export conversation JSON with <code>chat_messages</code> or a ZIP containing <code>conversations.json</code>. Flat lists retain export order. For a tree without an explicit current leaf, a unique latest leaf is a heuristic. Verify it against the conversation. Local session JSONL is a different format.</p>
+        <h2>Codex</h2>
+        <p>Choose rollout JSONL or a ZIP of rollouts with session metadata. Put segments for one session in the same ZIP. Missing headers, ambiguous splits, delegated sessions and replay-only forks can leave holes. Check a visible original before treating coverage as complete.</p>
+        <h2>Combining exports</h2>
+        <p>Start with a known dated message from each product. Check its original speaker and UTC date. Matching content across tools may be separate records. Repeated IDs within one file can be excluded. Across files, identical copies of the same platform ID count once. Resolve conflicting revisions before rebuilding.</p>
+        <p>This is a text archive. Attachments, arbitrary email and native Gemini exports are outside these three readers. Review the private inventory for excluded or undated messages and shared-account content.</p>
+        <pre><code>python -I -B -X utf8 builder.py setup</code></pre>
+        <p>With Python 3.11+ in the source folder, expect a guided selection and review before indexing. Compare the counts to each original file.</p>
+    <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
+    </div>
+    <hr><a class="" href="../privacy/index.html">Next &nbsp; / &nbsp; What leaves my computer? &nbsp; →</a></article></div></main>
+<footer class="wrap">
+<div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
+</body></html>

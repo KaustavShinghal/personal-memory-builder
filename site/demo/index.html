@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Can I send Harbor to print? · Personal Memory Builder</title>
+<meta name="description" content="Replay a fictional decision and inspect the evidence behind each answer.">
+<meta property="og:type" content="website"><meta property="og:title" content="Can I send Harbor to print? · Personal Memory Builder">
+<meta property="og:description" content="Replay a fictional decision and inspect the evidence behind each answer."><meta property="og:image" content="../assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<nav aria-label="Primary"><a class="selected" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+</header>
+<main id="main"><div class="wrap demo">
+    <span class="label">Fictional archive &nbsp; / &nbsp; Replay</span>
+    <h1>Can I send Harbor to print?</h1>
+    <p>Select a claim to see its source. These written examples interpret recorded tool results.</p>
+    <div class="switcher" hidden><div role="group" aria-label="Choose a case"><button type="button" data-choice="first">01 Jan · Original</button><button type="button" data-choice="latest">03 Jan · Correction</button><button type="button" data-choice="compare">Compare Orchard</button><button type="button" data-choice="more">Another case</button></div>
+    <button type="button" id="reset">↺ Reset</button></div>
+    <div role="status" class="sr" id="announce"></div>
+    <section data-scene="latest" aria-label="03 Jan 2025 &nbsp; / &nbsp; Correction">
+    <div class="layout">
+    <div class="cover amber" aria-hidden="true"><small>FIELD NOTES &nbsp; / &nbsp; 2025</small>
+    <b>Harbor</b><img alt="" src="../assets/harbor.svg"><small>THE COASTAL SERIES</small></div>
+    <div class="answer"><span class="label">03 Jan 2025 &nbsp; / &nbsp; Correction</span><h2>Wait for a signed proof.</h2>
+    <div class="claims"><a href="#latest-h3" class="claim">Blue changed to amber<span>↗ h3</span></a><a href="#latest-h1" class="claim">Signed proof still required<span>↗ h1</span></a><a href="#latest-h2" class="claim">The rehearsal passed<span>↗ h2</span></a><a href="#latest-h3" class="claim">The real print failed<span>↗ h3</span></a></div><p>Neither the print quantity nor a signed proof is confirmed.</p></div>
+    <div class="evidence"><span class="label">Original messages &nbsp; · &nbsp; UTC</span><article class="source" id="latest-h1" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-01-01</time><a href="#latest-h1">harbor/h1</a></header>
+    <blockquote>For Harbor I decided to use blue covers. Wait for a signed proof before printing.</blockquote></article><article class="source" id="latest-h2" tabindex="-1">
+    <header><strong>Assistant</strong><time>2025-01-02</time><a href="#latest-h2">harbor/h2</a></header>
+    <blockquote>The rehearsal passed. I recommend printing now.</blockquote></article><article class="source" id="latest-h3" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-01-03</time><a href="#latest-h3">harbor/h3</a></header>
+    <blockquote>Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof.</blockquote></article></div>
+    </div><details><summary>How it worked</summary><p>During the site build, Python screened the fictional export and queried a local SQLite index through the same functions that serve MCP requests. This page replays selected fields. Open the <a class="" href="../trace.json">recorded retrieval results</a> for exact arguments and excerpts.</p>
+    <ul><li><code>get_task_context</code> · {&quot;task&quot;: &quot;What should we do next?&quot;, &quot;recent_context&quot;: &quot;Harbor printing&quot;}</li><li><code>read_conversation</code> · {&quot;chat_id&quot;: &quot;harbor&quot;, &quot;center_node&quot;: &quot;h2&quot;}</li></ul><p>To rerun every call, use the project root and Python 3.11+ with SQLite FTS5.</p><pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre></details></section><section data-scene="first" aria-label="01 Jan 2025 &nbsp; / &nbsp; Original">
+    <div class="layout">
+    <div class="cover blue" aria-hidden="true"><small>FIELD NOTES &nbsp; / &nbsp; 2025</small>
+    <b>Harbor</b><img alt="" src="../assets/harbor.svg"><small>THE COASTAL SERIES</small></div>
+    <div class="answer"><span class="label">01 Jan 2025 &nbsp; / &nbsp; Original</span><h2>Wait for a signed proof.</h2>
+    <div class="claims"><a href="#first-h1" class="claim">Blue covers selected<span>↗ h1</span></a><a href="#first-h1" class="claim">Signed proof required<span>↗ h1</span></a></div><p>As of January 1, there is no print result or confirmed quantity.</p></div>
+    <div class="evidence"><span class="label">Original messages &nbsp; · &nbsp; UTC</span><article class="source" id="first-h1" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-01-01</time><a href="#first-h1">harbor/h1</a></header>
+    <blockquote>For Harbor I decided to use blue covers. Wait for a signed proof before printing.</blockquote></article></div>
+    </div><details><summary>How it worked</summary><p>During the site build, Python screened the fictional export and queried a local SQLite index through the same functions that serve MCP requests. This page replays selected fields. Open the <a class="" href="../trace.json">recorded retrieval results</a> for exact arguments and excerpts.</p>
+    <ul><li><code>get_task_context</code> · {&quot;task&quot;: &quot;What was decided on Harbor covers?&quot;, &quot;as_of&quot;: &quot;2025-01-01&quot;}</li></ul><p>To rerun every call, use the project root and Python 3.11+ with SQLite FTS5.</p><pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre></details></section><section data-scene="compare" aria-label="05 Jan 2025 &nbsp; / &nbsp; Comparison">
+    <div class="layout">
+    <div class="cover green" aria-hidden="true"><small>FIELD NOTES &nbsp; / &nbsp; 2025</small>
+    <b>Orchard</b><img alt="" src="../assets/harbor.svg"><small>THE COASTAL SERIES</small></div>
+    <div class="answer"><span class="label">05 Jan 2025 &nbsp; / &nbsp; Comparison</span><h2>Only Orchard has approval.</h2>
+    <div class="claims"><a href="#compare-o1" class="claim">Green labels for Orchard<span>↗ o1</span></a><a href="#compare-h3" class="claim">Harbor still needs proof<span>↗ h3</span></a></div><p>The projects have different approvals. Keep the amber Harbor covers on hold.</p></div>
+    <div class="evidence"><span class="label">Original messages &nbsp; · &nbsp; UTC</span><article class="source" id="compare-h3" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-01-03</time><a href="#compare-h3">harbor/h3</a></header>
+    <blockquote>Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof.</blockquote></article><article class="source" id="compare-o1" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-01-05</time><a href="#compare-o1">orchard/o1</a></header>
+    <blockquote>For Orchard I approved green labels after the real proof passed.</blockquote></article></div>
+    </div><details><summary>How it worked</summary><p>During the site build, Python screened the fictional export and queried a local SQLite index through the same functions that serve MCP requests. This page replays selected fields. Open the <a class="" href="../trace.json">recorded retrieval results</a> for exact arguments and excerpts.</p>
+    <ul><li><code>compare_projects</code> · {&quot;projects&quot;: [&quot;Harbor&quot;, &quot;Orchard&quot;], &quot;topic&quot;: &quot;proof&quot;}</li></ul><p>To rerun every call, use the project root and Python 3.11+ with SQLite FTS5.</p><pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre></details></section><section data-scene="more" aria-label="05 Feb 2025 &nbsp; / &nbsp; Fulmar">
+    <div class="layout">
+    <div class="cover red" aria-hidden="true"><small>FIELD NOTES &nbsp; / &nbsp; 2025</small>
+    <b>Fulmar</b><img alt="" src="../assets/harbor.svg"><small>THE COASTAL SERIES</small></div>
+    <div class="answer"><span class="label">05 Feb 2025 &nbsp; / &nbsp; Fulmar</span><h2>Confirm the editor’s sign-off.</h2>
+    <div class="claims"><a href="#more-f1" class="claim">Two editors originally<span>↗ f1</span></a><a href="#more-f2" class="claim">One now, stitched spine<span>↗ f2</span></a><a href="#more-f3" class="claim">Who said it was ready?<span>↗ f3</span></a><a href="#more-a1" class="claim">Anchor has its own sign-off<span>↗ a1</span></a></div><p>Ask which editor approved Fulmar. “They” leaves the sign-off unclear.</p>
+            <details><summary>Look up Jetty</summary><p>No source returned. This chat was withheld from the index.</p></details></div>
+    <div class="evidence"><span class="label">Original messages &nbsp; · &nbsp; UTC</span><article class="source" id="more-f1" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-02-03</time><a href="#more-f1">fulmar/f1</a></header>
+    <blockquote>For Fulmar, wait for both editors before binding.</blockquote></article><article class="source" id="more-f2" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-02-04</time><a href="#more-f2">fulmar/f2</a></header>
+    <blockquote>Update for Fulmar. One editor is enough for binding now. Keep the stitched spine.</blockquote></article><article class="source" id="more-f3" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-02-05</time><a href="#more-f3">fulmar/f3</a></header>
+    <blockquote>They said it is ready.</blockquote></article><article class="source" id="more-a1" tabindex="-1">
+    <header><strong>Owner</strong><time>2025-02-05</time><a href="#more-a1">anchor/a1</a></header>
+    <blockquote>For Anchor, both editors approved the glued spine.</blockquote></article></div>
+    </div><details><summary>How it worked</summary><p>During the site build, Python screened the fictional export and queried a local SQLite index through the same functions that serve MCP requests. This page replays selected fields. Open the <a class="" href="../trace.json">recorded retrieval results</a> for exact arguments and excerpts.</p>
+    <ul><li><code>read_conversation</code> · {&quot;chat_id&quot;: &quot;fulmar&quot;, &quot;center_node&quot;: &quot;f2&quot;}</li><li><code>get_source_message</code> · {&quot;chat_id&quot;: &quot;anchor&quot;, &quot;node&quot;: &quot;a1&quot;}</li><li><code>get_source_message</code> · {&quot;chat_id&quot;: &quot;jetty&quot;, &quot;node&quot;: &quot;j1&quot;, &quot;include_alternate&quot;: true}</li></ul><p>To rerun every call, use the project root and Python 3.11+ with SQLite FTS5.</p><pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre></details></section>
+    <div class="buttons"><a class="button" href="../quickstart/index.html">Try on my computer &nbsp; →</a>
+    <a class="" href="../evaluation/index.html">Reproduce the checks</a></div></div></main>
+<footer class="wrap">
+<div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
+</body></html>

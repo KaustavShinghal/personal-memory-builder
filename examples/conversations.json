@@ -1,0 +1,98 @@
+[
+  {
+    "id": "harbor",
+    "title": "Harbor",
+    "mapping": {
+      "h1": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1735689600,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "For Harbor I decided to use blue covers. Wait for a signed proof before printing."
+            ]
+          }
+        }
+      },
+      "h2": {
+        "parent": "h1",
+        "message": {
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1735776000,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "The rehearsal passed. I recommend printing now."
+            ]
+          }
+        }
+      },
+      "h3": {
+        "parent": "h2",
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1735862400,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Correction for Harbor. Use amber covers instead. The rehearsal passed but the real print failed. Wait for a signed proof."
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "h3"
+  },
+  {
+    "id": "orchard",
+    "title": "Orchard",
+    "mapping": {
+      "o1": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1736035200,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "For Orchard I approved green labels after the real proof passed."
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "o1"
+  },
+  {
+    "id": "held",
+    "title": "Held",
+    "mapping": {
+      "p1": {
+        "parent": null,
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1735776000,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "TangerineExcluded is a synthetic exclusion marker."
+            ]
+          }
+        }
+      }
+    },
+    "current_node": "p1"
+  }
+]
