@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Local AI memory from conversation exports · Personal Memory Builder</title>
-<meta name="description" content="Turn exported ChatGPT, Claude and Codex conversations into private, searchable AI memory with citations.">
-<meta property="og:type" content="website"><meta property="og:title" content="Local AI memory from conversation exports · Personal Memory Builder">
-<meta property="og:description" content="Turn exported ChatGPT, Claude and Codex conversations into private, searchable AI memory with citations."><meta property="og:image" content="assets/social.png">
+<meta name="referrer" content="no-referrer"><title>Local AI memory from ChatGPT, Claude and Codex exports · Personal Memory Builder</title>
+<meta name="description" content="Search past AI chats on your computer, trace a changed decision to its source and optionally connect a read-only MCP client. Try the demo without uploading files.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Personal Memory Builder">
+<meta property="og:title" content="Local AI memory from ChatGPT, Claude and Codex exports · Personal Memory Builder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:description" content="Search past AI chats on your computer, trace a changed decision to its source and optionally connect a read-only MCP client. Try the demo without uploading files."><meta property="og:image" content="assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/font.css"><link rel="stylesheet" href="assets/site.css">
@@ -19,7 +21,7 @@
 <main id="main"><section class="hero wrap">
     <div class="pitch">
     <h1>One memory for<br>your AI chats.</h1>
-    <p>Turn your ChatGPT, Claude and Codex exports into one searchable archive on your computer. Trace answers back to the original messages.</p>
+    <p>Search your ChatGPT, Claude and Codex exports together on your computer. See when a decision changed and open the message that proves it.</p>
     <div class="buttons"><a class="button" href="demo/index.html"><span class="play" aria-hidden="true"></span>Try the demo</a><a class="button outline" href="quickstart/index.html">Set up locally</a></div>
     </div>
     <figure><img src="assets/memory.svg" width="680" height="630" alt=""></figure></section>
@@ -31,7 +33,7 @@
     </section>
     <section class="wrap story">
     <div class="intro"><h2>What changed<br>since last time?</h2>
-    <p>Follow a fictional print order across three messages. See which advice the owner corrected and which condition still holds.</p></div>
+    <p>Follow a fictional print order across three messages. See why the assistant wanted to print and <a class="" href="decisions/index.html">which condition still holds</a>.</p></div>
     <div class="timeline">
     <div class="controls" role="group" aria-label="Harbor messages" hidden><button type="button" data-state="h1" aria-pressed="false">Jan 1<span>Blue covers</span></button><button type="button" data-state="h2" aria-pressed="false">Jan 2<span>Rehearsal</span></button><button type="button" data-state="h3" aria-pressed="true">Jan 3<span>Correction</span></button></div>
     <div aria-live="polite"><div data-record="h1"><div class="excerpt"><p>Owner · Jan 1, 2025</p>
@@ -64,6 +66,8 @@
     <a class="" href="evaluation/index.html">Reproduce the checks</a></div>
     <div class="metric"><strong>8 <span>/ 8</span></strong><p>Harbor cases passed · 14 assertions</p></div></section>
     <section class="wrap faq"><h2>Before you start</h2>
+    <details><summary>Where should I start?</summary>
+    <p>Just exploring? <a class="" href="demo/index.html">Try the fictional demo</a> with no upload or account. Already have an export? <a class="" href="import/index.html">Check your files</a> before <a class="" href="quickstart/index.html">setting up local search</a>. Want an assistant to use your reviewed archive? <a class="" href="mcp/index.html">Preview an MCP connection</a> first.</p></details>
     <details><summary>Can I use this with ChatGPT on the web?</summary>
     <p>You can import a ChatGPT export. The web app needs a hosted connection to query it directly. This release runs locally. The <a class="" href="mcp/index.html">connection guide</a> covers Codex and Claude Code projects.</p></details>
     <details><summary>What happens when I add new chats?</summary>
@@ -74,7 +78,7 @@
     <p>No. The demo replays fictional messages bundled with this site. To start with your own files, use the <a class="" href="quickstart/index.html">local setup guide</a>.</p></details>
     </section>
     <section class="start"><div class="wrap"><h2>Try it with fictional chats.</h2>
-    <p>Open the browser demo or run this command from the extracted source folder.</p>
+    <p>Open the <a class="" href="demo/index.html">browser demo</a> or run this command from the extracted source folder.</p>
     <pre><code>python -I -B -X utf8 builder.py demo</code></pre>
     <div class="buttons"><a class="button" href="quickstart/index.html">Get started</a><a class="button outline" href="guide/index.html">Browse the guide</a></div></div></section></main>
 <footer class="wrap">

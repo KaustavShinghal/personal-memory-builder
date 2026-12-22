@@ -110,6 +110,24 @@ class Site(unittest.TestCase):
             with self.subTest(origin=origin):
                 self.check_pages(site.outputs(base=origin), origin)
 
+    def test_published_downloads_and_evidence(self):
+        repo = "https://github.com/KaustavShinghal/personal-memory-builder"
+        ref = "docs-revision"
+        files = site.outputs(base="https://docs.invalid/project/", repo=repo, ref=ref)
+        links = {a["href"] for tag, a in Page(files["quickstart/index.html"].decode()).tags if tag == "a"}
+        base = f"{repo}/releases/download/v{site.VERSION}/"
+        self.assertIn(base + f"personal-memory-builder-{site.VERSION}.zip", links)
+        self.assertIn(base + "SHA256SUMS.txt", links)
+        self.assertIn(f"{repo}/releases/tag/v{site.VERSION}", links)
+        self.assertIn(f"{repo}/blob/{ref}/docs/RESULTS.md", files["evaluation/index.html"].decode())
+        if site.VERSION == "1.0.0":
+            wheel = base + "personal_memory_builder-1.0.0-py3-none-any.whl"
+            self.assertIn(wheel, links)
+            readme = (site.ROOT / "README.md").read_text("utf8")
+            example = next(line for line in readme.splitlines() if line.startswith("uvx --no-index"))
+            self.assertIn(wheel + "#sha256=", example)
+            self.assertIn(example, Page(files["quickstart/index.html"].decode()).text)
+
     def test_asset_bounds(self):
         assets = site.SITE / "assets"
         image = (assets / "social.png").read_bytes()

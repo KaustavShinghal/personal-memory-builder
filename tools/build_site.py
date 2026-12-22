@@ -84,15 +84,20 @@ def replay():
 
 
 PAGES = {
-    "": ("Local AI memory from conversation exports",
-         "Turn exported ChatGPT, Claude and Codex conversations into private, searchable AI memory with citations."),
-    "demo": ("Can I send Harbor to print?",
-             "Replay a fictional decision and inspect the evidence behind each answer."),
-    "quickstart": ("Build your first memory", "Run the fictional example, then review your own exports offline."),
-    "import": ("Which exports can I use?", "Combine supported ChatGPT, Claude and Codex text in one local index."),
-    "privacy": ("What leaves my computer?", "Check where text goes, what a client can read and which steps can cost money."),
-    "mcp": ("Connect an assistant", "Give a compatible Model Context Protocol (MCP) client read-only access."),
-    "decisions": ("Read a changing decision", "Follow a correction without losing the conditions that still apply."),
+    "": ("Local AI memory from ChatGPT, Claude and Codex exports",
+         "Search past AI chats on your computer, trace a changed decision to its source and optionally connect a read-only MCP client. Try the demo without uploading files."),
+    "demo": ("Trace a changed decision to the original AI chat",
+             "Compare what an assistant suggested with what the owner decided. Inspect dated messages in a fictional chat archive without an account or upload."),
+    "quickstart": ("Build a local AI memory without an API key",
+                   "Try a fictional archive, review your own exports and verify a message in offline search before connecting any AI assistant."),
+    "import": ("Search ChatGPT and Claude exports together",
+               "Combine two fictional exports in one local index. Check the original dates, verify a held chat stays out and learn which formats work."),
+    "privacy": ("What stays on my computer?",
+                "See what local search stores, how much a connected AI assistant can read and what disconnecting cannot erase."),
+    "mcp": ("Connect Codex to chat history with MCP",
+            "Import a fictional Codex session, preview a read-only MCP connection, check a dated source and verify that access ends after disconnecting."),
+    "decisions": ("Which instructions still apply?",
+                  "Trace a changed decision across dated AI chat messages. Separate advice from the outcome and check which project received approval."),
     "evaluation": ("Check the evidence", "Reproduce the retrieval tests and look for gaps in an assistant’s answer."),
     "research": ("What does the research show?", "Separate a single-owner preprint from the tests in this release."),
     "troubleshooting": ("Troubleshoot a local build", "Diagnose missing messages, connection issues and stale releases."),
@@ -149,7 +154,7 @@ def home():
     return f"""<section class="hero wrap">
     <div class="pitch">
     <h1>One memory for<br>your AI chats.</h1>
-    <p>Turn your ChatGPT, Claude and Codex exports into one searchable archive on your computer. Trace answers back to the original messages.</p>
+    <p>Search your ChatGPT, Claude and Codex exports together on your computer. See when a decision changed and open the message that proves it.</p>
     <div class="buttons">{nav('demo', '<span class="play" aria-hidden="true"></span>Try the demo', 'button')}{nav('quickstart', 'Set up locally', 'button outline')}</div>
     </div>
     <figure><img src="@/assets/memory.svg" width="680" height="630" alt=""></figure></section>
@@ -161,7 +166,7 @@ def home():
     </section>
     <section class="wrap story">
     <div class="intro"><h2>What changed<br>since last time?</h2>
-    <p>Follow a fictional print order across three messages. See which advice the owner corrected and which condition still holds.</p></div>
+    <p>Follow a fictional print order across three messages. See why the assistant wanted to print and {nav('decisions','which condition still holds')}.</p></div>
     <div class="timeline">
     <div class="controls" role="group" aria-label="Harbor messages" hidden>{switches}</div>
     <div aria-live="polite">{panes}</div></div></section>
@@ -185,6 +190,8 @@ def home():
     {nav('evaluation','Reproduce the checks')}</div>
     <div class="metric"><strong>{score["passed"]} <span>/ {score["total"]}</span></strong><p>Harbor cases passed · {score["assertions"]} assertions</p></div></section>
     <section class="wrap faq"><h2>Before you start</h2>
+    <details><summary>Where should I start?</summary>
+    <p>Just exploring? {nav("demo","Try the fictional demo")} with no upload or account. Already have an export? {nav("import","Check your files")} before {nav("quickstart","setting up local search")}. Want an assistant to use your reviewed archive? {nav("mcp","Preview an MCP connection")} first.</p></details>
     <details><summary>Can I use this with ChatGPT on the web?</summary>
     <p>You can import a ChatGPT export. The web app needs a hosted connection to query it directly. This release runs locally. The {nav("mcp","connection guide")} covers Codex and Claude Code projects.</p></details>
     <details><summary>What happens when I add new chats?</summary>
@@ -195,7 +202,7 @@ def home():
     <p>No. The demo replays fictional messages bundled with this site. To start with your own files, use the {nav("quickstart","local setup guide")}.</p></details>
     </section>
     <section class="start"><div class="wrap"><h2>Try it with fictional chats.</h2>
-    <p>Open the browser demo or run this command from the extracted source folder.</p>
+    <p>Open the {nav("demo","browser demo")} or run this command from the extracted source folder.</p>
     {command(CORE+'demo')}
     <div class="buttons">{nav("quickstart","Get started","button")}{nav("guide","Browse the guide","button outline")}</div></div></section>"""
 
@@ -255,60 +262,123 @@ def demo():
     toggles = "".join(f'<button type="button" data-choice="{k}">{scenes[k][0]}</button>'
                       for k in ("first", "latest", "compare", "more"))
     return f"""<div class="wrap demo">
-    {stamp("Fictional archive &nbsp; / &nbsp; Replay")}
-    <h1>{PAGES["demo"][0]}</h1>
-    <p>Select a claim to see its source. These written examples interpret recorded tool results.</p>
+    {stamp("Fictional replay &nbsp; / &nbsp; No upload or account")}
+    <h1>Can I send Harbor to print?</h1>
+    <p>Select a claim to read its source. Compare the original plan with the correction. These answers illustrate recorded tool results.</p>
     <div class="switcher" hidden><div role="group" aria-label="Choose a case">{toggles}</div>
     <button type="button" id="reset">↺ Reset</button></div>
     <div role="status" class="sr" id="announce"></div>
     {''.join(item[1] for item in scenes.values())}
     <div class="buttons">{nav('quickstart','Try on my computer','button')}
-    {nav('evaluation','Reproduce the checks')}{source('examples/conversations.json','Inspect this example on GitHub')}</div></div>"""
+    {nav('evaluation','Reproduce the checks')}{source('examples/conversations.json','Inspect the Harbor example')}</div>
+    {link(REPO, 'Star the project on GitHub if the demo helped', 'buttons') if REPO else ''}</div>"""
 
 
 def source(path, label):
     return link(f"{REPO}/blob/{REF}/{path}", label) if REPO else ""
 
 
+def download():
+    if not REPO:
+        return "<p>Use the extracted source folder that contains this site.</p>"
+    # Documentation can track a newer commit while the ZIP and checksum stay paired.
+    base = f"{REPO}/releases/download/v{VERSION}/"
+    filename = f"personal-memory-builder-{VERSION}.zip"
+    return f"""<p class="buttons">{link(base+filename, 'Download v'+VERSION+' ZIP', 'button')}
+    {link(base+'SHA256SUMS.txt', 'Checksums')}{link(REPO+'/releases/tag/v'+VERSION, 'Release notes')}</p>
+    <details><summary>How to verify the ZIP before opening it</summary>
+    <p>Open a terminal in the download folder and run the command for your system. Compare the full hash with the line for <code>{filename}</code> in the checksums, ignoring capitalization. Stop if they differ. GitHub’s automatic source archives have different hashes.</p>
+    <p>Windows PowerShell</p>{command('Get-FileHash -Algorithm SHA256 '+filename+' | Select-Object -ExpandProperty Hash')}
+    <p>macOS</p>{command('shasum -a 256 '+filename)}
+    <p>Linux</p>{command('sha256sum '+filename)}</details>
+    <p>Extract the ZIP into a new folder. Keep your chat exports separate.</p>
+    {wheel_demo()}"""
+
+
+def wheel_demo():
+    # The published binary is tied to this version and upstream release only.
+    if VERSION != "1.0.0" or REPO != "https://github.com/KaustavShinghal/personal-memory-builder":
+        return ""
+    wheel = f"{REPO}/releases/download/v{VERSION}/personal_memory_builder-{VERSION}-py3-none-any.whl"
+    checksum = "281eb1efc32d8fe748a776090a9e90adc44a308fecb1fae0788ef940bc9be57c"
+    invocation = f'uvx --no-index --from "{wheel}#sha256={checksum}" personal-memory-builder demo'
+    return f"""<details><summary>Already use uv? Run just the example in one command</summary>
+    <p>This downloads the {link(wheel, "Python wheel")} from GitHub and runs a temporary fictional example. It requires Python 3.11+ with SQLite FTS5. Use the extracted ZIP for the setup and connection steps below.</p>
+    {command(invocation)}</details>"""
+
+
 def field_notes():
+    envelope = [{"uuid": "mail", "name": "Envelopes", "chat_messages": [{
+        "uuid": "m1", "sender": "human", "created_at": "2025-01-04T09:00:00Z",
+        "text": "For Harbor use a kraft envelope. Wait for a signed proof."
+    }]}]
+    rollout = [
+        {"type": "session_meta", "payload": {"id": "layout"}},
+        {"type": "event_msg", "timestamp": "2025-01-06T10:00:00Z",
+         "payload": {"type": "user_message", "message": "Harbor needs a margin test before the next rehearsal."}}
+    ]
+    rollout_text = "\n".join(json.dumps(item, separators=(",", ":")) for item in rollout)
     score = TRACE["harbor"]
     quote = escape(TRACE["calls"]["thread"]["evidence"]["harbor/h3"]["text"])
     cases = f'{score["passed"]} of {score["total"]} cases passed across {score["assertions"]} assertions'
     return {
-        "quickstart": f"""<p>{link(REPO+"/releases/tag/"+REF, "Download the source release") if REPO else "Use the source folder that contains this site."} Start with the fictional Harbor archive. The local core needs no API key, model download or paid service.</p>
-        <h2>1. Check the interpreter</h2>
-        <p>Extract the source package and open a terminal in the folder containing <code>builder.py</code>. Use Python 3.11 or later with SQLite 3.35+, JSON and FTS5. Replace <code>python</code> with your interpreter command if necessary.</p>
+        "quickstart": f"""<p>Start with the {nav("demo","fictional Harbor archive")}. You can run the example and search your own chats offline without a model download or paid service.</p>
+        {download()}
+        <h2>1. Check Python</h2>
+        <p>Open a terminal in the folder containing <code>builder.py</code>. On Windows, right-click inside the folder and choose <strong>Open in Terminal</strong> if available. On macOS or Linux, try <code>python3</code> in place of <code>python</code> throughout this guide.</p>
+        <p>Use Python 3.11 or later with SQLite 3.35+, JSON and FTS5. Run this first command to check your installation.</p>
         {command(CORE+'doctor')}
         <p>Check for <code>"fts5": true</code> and {TOOLS} tools. If this fails, {nav("troubleshooting","check the interpreter")} first.</p>
         <h2>2. Recover a correction</h2>{command(CORE+'demo')}
         <p>Look for Harbor and a reference to <code>h3</code>. Open the {nav('demo','fictional replay')} and compare the earlier instruction. Here is the original correction.</p>
         <blockquote>“{quote}”</blockquote>
         <h2>3. Review your own files</h2>
-        <p>Choose {nav("import","supported exports")} you have permission to process. Use a new, private location outside the project and outside synced folders. Check the {nav("privacy","privacy guide")} before starting.</p>
+        <p>You can stop after the demo. To search your own conversations, use a private terminal. Keep exports and results out of assistant chats. The local index is readable text. Check the {nav("privacy","privacy guide")} before starting.</p>
+        <p>Enter an absolute path for a new folder inside an existing private directory, outside the project and synced folders. Let setup create the new folder. For each {nav("import","authorized export")}, choose a service and select its file. Press Enter at the next service prompt when you’re done adding files.</p>
         {command(CORE+'setup')}
         <p>Follow the local prompts. The first inventory starts with no approvals. Use <code>v 1</code> to inspect the first row. If it belongs to this owner and the whole chat can be included, use <code>a 1</code>. Hold uncertain chats. Press <code>b</code> to check totals, then type <code>build</code> only when ready.</p>
         <h2>4. Verify a source</h2><p>Replace <code>PRIVATE_HOME</code> with the absolute path you chose.</p>
         {command(CORE+'check --home "PRIVATE_HOME" --search')}
-        <p>Type an exact phrase from an owner message. Check the speaker, date and wording. Verify a withheld example stays out before {nav('mcp','connecting a client')}.</p>
+        <p>Type an exact phrase from one of your approved messages. Check the speaker, date and wording. Try a unique phrase from a withheld chat and confirm it stays out. Local search works on its own. {nav('mcp','Connecting a client')} gives it access to the entire approved snapshot.</p>
         <h2>Working with an assistant?</h2>
         <p>Use this prompt only in a tool you trust to run local commands. An assistant with file access may see more than its memory connection exposes.</p>
         {command('Read START_HERE.md. Run doctor and the fictional demo. Show the dated Harbor correction and explain what still needs approval. Stop before opening my files or connecting a client.')}""",
 
-        "import": f"""<p>Choose your local export files during {nav("quickstart","guided setup")}. Use one owner per index. Keep the originals unchanged and review skipped records before you rely on the result.</p>
+        "import": f"""<p>Choose both files in one local setup. Keep one owner per index. You can search the approved messages across services and still see where each one came from.</p>
+        <h2>Try two fictional exports</h2>
+        <p>What materials does Harbor need? The cover choice lives in ChatGPT. A separate Claude conversation adds the envelope. Try recovering both without an API key or a real account.</p>
+        <p>Follow the {nav("quickstart","download and Python checks")}. In a separate folder, make a ZIP called <code>chatgpt.zip</code> with a single file named <code>conversations.json</code> at its root. Copy the file from <code>examples</code> and leave the enclosing folder out of the ZIP. Alternatively, copy the JSON into your input folder and select it directly.</p>
+        <p>Save this second sample as a plain UTF-8 file named <code>claude.json</code> alongside the ZIP.</p>
+        {command(json.dumps(envelope, indent=2))}
+        <p>Run this from the folder containing <code>builder.py</code>. Name a new folder inside an existing private directory outside the software and input folders. Use its absolute path and let setup create it. Leave the client blank.</p>
+        {command(CORE+'setup')}
+        <p>Choose <code>chatgpt</code> and the ZIP, then <code>claude</code> and the JSON. Press Enter at the next format prompt. Expect four conversations, six messages and zero approvals.</p>
+        <p>Type <code>t</code> to show titles. Use <code>v 1</code> to read a row and <code>a 1</code> to approve it, replacing 1 with its displayed number each time. Approve only Harbor, Orchard and Envelopes. Leave Held untouched. Type <code>b</code> and check for three approved conversations, five eligible messages and one held chat. Type <code>build</code> if the counts match.</p>
+        <h2>Check both originals</h2>
+        <p>Replace <code>PRIVATE_HOME</code> with your new directory’s absolute path. Enter these phrases one at a time, then press Enter on a blank line.</p>
+        {command(CORE+'check --home "PRIVATE_HOME" --search')}
+        <ul><li><code>amber covers</code> returns the January 3, 2025 correction from <code>harbor/h3/0</code>.</li>
+        <li><code>kraft envelope</code> returns the January 4 user message from <code>claude:mail/m1/0</code>.</li>
+        <li><code>synthetic exclusion marker</code> should have no match. That phrase occurs only in Held.</li></ul>
+        <p>Try <code>printing now</code>. It appears in the export, yet this search finds nothing because it checks the user’s words. The assistant made that suggestion. See {nav("decisions","why the speaker matters")}.</p>
+        <h2>Use your own exports</h2>
+        <p>Start a separate setup with files you have permission to process. Preserve the originals and compare the private inventory to each source. {source("docs/DATA_INGESTION.md","How to obtain and inspect an export")}</p>
         <h2>ChatGPT</h2>
         <p>Select a conversation JSON list or a ZIP containing <code>conversations.json</code> or numbered <code>conversations-*.json</code> shards. The reader follows the active branch back from <code>current_node</code>. Missing paths, hidden turns and alternate replies can account for gaps.</p>
         <h2>Claude</h2>
         <p>Use account-export conversation JSON with <code>chat_messages</code> or a ZIP containing <code>conversations.json</code>. Flat lists retain export order. For a tree without an explicit current leaf, a unique latest leaf is a heuristic. Verify it against the conversation. Local session JSONL is a different format.</p>
         <h2>Codex</h2>
-        <p>Choose rollout JSONL or a ZIP of rollouts with session metadata. Put segments for one session in the same ZIP. Missing headers, ambiguous splits, delegated sessions and replay-only forks can leave holes. Check a visible original before treating coverage as complete.</p>
+        <p>Choose {nav("mcp","Codex rollout JSONL")} or a ZIP of rollouts with session metadata. Put segments for one session in the same ZIP. Missing headers, ambiguous splits, delegated sessions and replay-only forks can leave holes. Check a visible original before treating coverage as complete.</p>
         <h2>Combining exports</h2>
         <p>Start with a known dated message from each product. Check its original speaker and UTC date. Matching content across tools may be separate records. Repeated IDs within one file can be excluded. Across files, identical copies of the same platform ID count once. Resolve conflicting revisions before rebuilding.</p>
         <p>This is a text archive. Attachments, arbitrary email and native Gemini exports are outside these three readers. Review the private inventory for excluded or undated messages and shared-account content.</p>
-        {command(CORE+'setup')}
-        <p>With Python 3.11+ in the source folder, expect a guided selection and review before indexing. Compare the counts to each original file.</p>""",
+        <p>Read {nav("privacy","what a connected assistant can access")} before sharing a snapshot.</p>""",
 
-        "privacy": f"""<p>Offline indexing and local command-line queries stay on your computer. An approved client can retrieve every included message and derived summary through repeated queries. It may forward text to a provider. Check its settings and account before granting access.</p>
+        "privacy": f"""<p>Offline indexing and command-line search run on your computer. The index contains readable text. Connecting an AI assistant lets it retrieve the entire approved snapshot over repeated calls. It may send excerpts to a provider. Disconnecting stops new requests through that grant, but earlier copies can remain.</p>
         <figure><a href="@/assets/architecture.svg"><img src="@/assets/architecture.svg" width="900" height="420" alt="Selected text goes through review into local SQLite. A connected MCP client could forward eligible text to its model provider."></a></figure>
+        <h2>Choose how much to share</h2>
+        <p>For offline use, stop after {nav("import","local phrase search")}. To share only one project with a client, build a separate snapshot and approve only that project’s conversations. An MCP search filter limits one query. A client can ask another question.</p>
+        <p>Read-only access prevents edits through the memory tools. An assistant with separate file or terminal access may still reach other data. Check its permissions, the account’s other users and the provider’s retention settings before you {nav("mcp","enable a connection")}.</p>
         <h2>Keep a private copy</h2>
         <p>The SQLite files, reports and backups can contain readable personal text. Use a restricted, non-synced folder and device encryption. Review permissions separately for backups. Local processing by itself cannot protect against someone who can open your files.</p>
         <h2>Shared export?</h2>
@@ -318,32 +388,51 @@ def field_notes():
         <h2>Try a withheld lookup</h2><p>Run this in the source folder with Python 3.11+ and SQLite FTS5. It uses only the fictional fixtures.</p>
         {command(REPLAY)}<p>Look for <code>held</code> with <code>"result": null</code>. This checks a synthetic exclusion. Your own review still matters.</p>""",
 
-        "mcp": f"""<p>A compatible local client can start the read-only server over standard input and output (stdio). A client that requires a public URL cannot connect directly. Import support for a platform does not establish client compatibility.</p>
-        <h2>Check before connecting</h2>
-        <p>Start in the source folder with a {nav("quickstart","verified guided build")}. Check the local tool catalog.</p>
+        "mcp": f"""<p>Importing a Codex session lets you search its history locally. Connecting Codex through the Model Context Protocol (MCP) is a separate choice. It gives a client read-only access to your whole approved snapshot, including chats from other services.</p>
+        <h2>1. Try a Codex session offline</h2>
+        <p>Already have a {nav("quickstart","verified snapshot")}? Skip to step 2. Otherwise save these two fictional records as <code>rollout-sample.jsonl</code> in a separate folder. Use UTF-8 plain text with one JSON object per line.</p>
+        {command(rollout_text)}
+        <p>In the extracted software folder, run setup. Enter the absolute path of a new folder under an existing private directory. Let setup create the folder. Leave the client blank, enter <code>codex</code>, select the sample and press Enter at the next format prompt.</p>
+        {command(CORE+'setup')}
+        <p>Use <code>v 1</code> to check the one message. If it matches, enter <code>a 1</code>, then <code>b</code> and <code>build</code>. Replace <code>PRIVATE_HOME</code> throughout with the absolute path of the new directory.</p>
+        {command(CORE+'check --home "PRIVATE_HOME" --search')}
+        <p>Search for <code>margin test</code>. Expect a user message on January 6, 2025 from <code>codex:layout</code>. Press Enter on a blank line to finish. This works without opening Codex. For real archives, select only completed sessions you own. {nav("import","Check supported formats")}.</p>
+        <h2>2. Preview the connection</h2>
+        <p>Run these commands in the software folder. Use the absolute path of the snapshot’s private setup directory for <code>PRIVATE_HOME</code>. A compatible client starts the local server over standard input and output (stdio). A client requiring a public URL cannot connect directly.</p>
         {command(CORE+'catalog')}
         <p>Expect {TOOLS} definitions, including <code>get_task_context</code>, <code>read_conversation</code> and <code>get_source_message</code>.</p>
-        <h2>Preview the client configuration</h2>
-        <p>Replace <code>PRIVATE_HOME</code> with the absolute directory from setup. The guided configuration targets are <code>codex</code> and <code>claude-code</code>. Confirm the installed client supports this configuration before use.</p>
         {command(CORE+'connect --home "PRIVATE_HOME" --client codex --dry-run')}
-        <p>Read the preview. Only after approving full eligible archive access, replace <code>--dry-run</code> with <code>--approve-full</code>. Open the generated project in a trusted client. Review any prompt before enabling a server.</p>
+        <p>Inspect the proposed project, command, counts and disconnect instructions privately. For Claude Code use <code>--client claude-code</code> in each client command. Confirm the installed client supports the configuration.</p>
+        <h2>3. Approve and check the scope</h2>
+        <p>Continue only if you trust this client with {nav("privacy","everything in that snapshot")}. It can forward messages to its provider. To grant access, run the preview command again with <code>--approve-full</code> in place of <code>--dry-run</code>. This creates a dedicated project. Check the connection locally.</p>
         {command(CORE+'test-connection --home "PRIVATE_HOME" --client codex')}
-        <p>The local probe checks the protocol. In a separate test, Codex CLI 0.179.0 on Windows listed 23 tools and completed six synthetic calls through its app-server. No model turn was run. Claude Code was checked at the configuration and protocol level only. Independently start a fresh client session. Ask for one known message with its date and speaker, then a withheld one. Stop on unexpected evidence.</p>
-        <h2>Disconnect</h2>
+        <p>The probe verifies the tool list and archive totals without starting a model. For a client check, review the generated configuration and open only the printed project in a fresh session. Check any trust prompts. Try this question with the sample.</p>
+        {command('Use the new memory server. Check the archive totals, then find the original margin test request. Who made it, on what date, and did the test pass? Cite the source.')}
+        <p>With the sample, expect one conversation and one message. The user requested a test on January 6. Its outcome is unknown. If you skipped step 1, substitute a question and expected counts from your own verified snapshot. Compare the original excerpt with your local search. If results come from another archive, disconnect and check other enabled servers.</p>
+        <p>In a separate test on Windows, Codex CLI 0.179.0 listed 23 tools and completed six synthetic calls through its app-server. No model turn was run. Claude Code was checked at the configuration and protocol level only.</p>
+        <h2>4. Verify revocation</h2>
         {command(CORE+'disconnect --home "PRIVATE_HOME" --client codex')}
-        <p>Close the client and confirm the connection no longer works. Previously exposed excerpts can persist in client history.</p>
+        <p>After revocation, repeat the previously successful probe.</p>
+        {command(CORE+'test-connection --home "PRIVATE_HOME" --client codex')}
+        <p>Expect the probe to fail because the grant is gone. A missing-file error can be normal here. Restart the client and confirm the old connection can no longer retrieve the message. If it still works, stop and inspect other configurations. Old transcripts and provider logs may retain earlier excerpts.</p>
         <h2>What if my laptop is off?</h2>
         <p>The local service needs a running machine. Remote access is outside this release. It would require separate hosting, authentication, client compatibility checks, a budget and a way to revoke access. Never expose the local server directly.</p>""",
 
-        "decisions": f"""<p>Find the original instruction and follow its replies. Check who changed what, when the change applied and which conditions survived.</p>
-        <h2>1. Compare like with like</h2>
-        <p>In {nav("demo","the Harbor replay")}, the January 1 owner message sets a blue cover and a signed-proof requirement. On January 3 the same owner switches to amber and repeats the requirement. January 5 approval concerns Orchard alone.</p>
-        <h2>2. Separate advice from outcomes</h2>
-        <p>The assistant recommends printing after a rehearsal. The owner later reports a real print failure. Wait for a signed proof. The archive does not establish quantity, or tell us whether anything changed after its last entry.</p>
-        <h2>3. Inspect the evidence</h2>
-        <p>From the project folder with Python 3.11+ and SQLite FTS5, replay the fictional retrieval calls.</p>
+        "decisions": f"""<p>Can Harbor go to print? Use amber covers and wait for a signed proof. A later approval concerns a different project. The date alone would point you to the wrong answer.</p>
+        <h2>Read the change in context</h2>
+        <p>In {nav("demo","the fictional Harbor replay")}, the four messages below serve different purposes. All dates are in January 2025, UTC.</p>
+        <p><strong>January 1 · Owner · <code>harbor/h1</code></strong><br>The owner chooses blue covers and requires a signed proof. The first instruction concerns the design. The second governs when printing can begin.</p>
+        <p><strong>January 2 · Assistant · <code>harbor/h2</code></strong><br>The assistant recommends printing because a rehearsal passed. A rehearsal gives no evidence that anyone signed the proof.</p>
+        <p><strong>January 3 · Owner · <code>harbor/h3</code></strong></p>
+        <blockquote>“{quote}”</blockquote>
+        <p>The owner reports a failed real print, replaces blue with amber and explicitly keeps the approval condition. A history search for blue can still find the original plan. For the current decision, use the correction.</p>
+        <p><strong>January 5 · Owner · <code>orchard/o1</code></strong><br>The owner approves green labels for Orchard. This tells us nothing about Harbor’s proof or print quantity. Both remain unconfirmed.</p>
+        <h2>Reproduce the check</h2>
+        <p>Open the {link("@/trace.json","recorded tool calls and dated excerpts")} or run the same fictional queries from the {nav("quickstart","extracted software folder")}.</p>
         {command(REPLAY)}
-        <p>The <code>terms</code> lookup matches owner messages containing Harbor. This example uses offline text search. Optional local vector ranking is experimental and requires separate model files. <code>original</code> restricts the task context to January 1 and returns only <code>harbor/h1</code>. <code>thread</code> includes the assistant’s reply and the correction. The editorial conclusion on this page comes from reading those sources together.</p>
+        <p>Compare <code>original</code>, which returns only <code>harbor/h1</code> as of January 1, with <code>thread</code>, which includes the advice and the correction. Use <code>neighbors</code> to check the separate approval. These are retrieved sources. The interpretation above is written for this example.</p>
+        <h2>Apply the method to a new question</h2>
+        <p>Use {nav("import","local phrase search")} if you remember the owner’s wording. To see proposals and revisions together, ask a {nav("mcp","connected assistant")} to read the surrounding replies and cite the original messages. If the archive lacks the approval, verify it with the owner before acting.</p>
         <p>For a new case, keep the same date cutoff on every historical lookup. Check related project names separately, expand clipped passages and mark any missing outcome unknown.</p>""",
 
         "evaluation": f"""<p>Run the supplied checks on fictional messages. They test whether retrieval recovered particular sources or withheld information.</p>
@@ -356,6 +445,7 @@ def field_notes():
         <p>No model writes an answer during this run. A reader could still cite the assistant’s rehearsal as proof of a real success. These tiny public fixtures cannot estimate accuracy on new accounts or unseen questions.</p>
         <h2>What happened on harder questions?</h2>
         <p>On a separate frozen set of 24 fictional questions, an interim build delivered complete evidence for 23, compared with 22 for the earlier portable pilot. A blinded model grader accepted 22 answers for the new build and 21 for the pilot. Both missed an earlier prediction in one answer and failed to name the options in an ambiguous request. One extra pass on a small test is weak evidence. Subsequent fixes make this a development result. See docs/RESULTS.md in the source distribution for methods and limits.</p>
+        <p>Three fresh assistant sessions used an earlier ZIP. After changes to the importer and snapshot protections, three scripted installation workflows passed 20 command checks each on the published ZIP. These tests used fictional inputs. {source("docs/RESULTS.md","Read the methods and corrections")}</p>
         <h2>Test your own archive</h2>
         <p>Before tuning, write down expected sources, dates, roles, exclusions and unknowns privately. Save the first run, count missing evidence separately from incorrect answers and hold back new questions for the next build. Retest after any change to approvals.</p>""",
 
@@ -417,7 +507,9 @@ def page(route, content, base):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>{title}</title>
 <meta name="description" content="{summary}">{canonical}
-<meta property="og:type" content="website"><meta property="og:title" content="{title}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{title}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta property="og:description" content="{summary}"><meta property="og:image" content="{base or offline}assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">

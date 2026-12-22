@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>What leaves my computer? · Personal Memory Builder</title>
-<meta name="description" content="Check where text goes, what a client can read and which steps can cost money.">
-<meta property="og:type" content="website"><meta property="og:title" content="What leaves my computer? · Personal Memory Builder">
-<meta property="og:description" content="Check where text goes, what a client can read and which steps can cost money."><meta property="og:image" content="../assets/social.png">
+<meta name="referrer" content="no-referrer"><title>What stays on my computer? · Personal Memory Builder</title>
+<meta name="description" content="See what local search stores, how much a connected AI assistant can read and what disconnecting cannot erase.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Personal Memory Builder">
+<meta property="og:title" content="What stays on my computer? · Personal Memory Builder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:description" content="See what local search stores, how much a connected AI assistant can read and what disconnecting cannot erase."><meta property="og:image" content="../assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
@@ -17,10 +19,13 @@
 <nav id="links" aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Docs</a><a class="selected" href="../privacy/index.html">Privacy</a><a class="" href="../research/index.html">Research</a><a class="button" href="../quickstart/index.html">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap reading">
-    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="selected" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
-    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>What leaves my computer?</h1>
-    <p>Offline indexing and local command-line queries stay on your computer. An approved client can retrieve every included message and derived summary through repeated queries. It may forward text to a provider. Check its settings and account before granting access.</p>
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build a local AI memory without an API key</a><a class="" href="../import/index.html">Search ChatGPT and Claude exports together</a><a class="selected" href="../privacy/index.html">What stays on my computer?</a><a class="" href="../mcp/index.html">Connect Codex to chat history with MCP</a><a class="" href="../decisions/index.html">Which instructions still apply?</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>What stays on my computer?</h1>
+    <p>Offline indexing and command-line search run on your computer. The index contains readable text. Connecting an AI assistant lets it retrieve the entire approved snapshot over repeated calls. It may send excerpts to a provider. Disconnecting stops new requests through that grant, but earlier copies can remain.</p>
         <figure><a href="../assets/architecture.svg"><img src="../assets/architecture.svg" width="900" height="420" alt="Selected text goes through review into local SQLite. A connected MCP client could forward eligible text to its model provider."></a></figure>
+        <h2>Choose how much to share</h2>
+        <p>For offline use, stop after <a class="" href="../import/index.html">local phrase search</a>. To share only one project with a client, build a separate snapshot and approve only that project’s conversations. An MCP search filter limits one query. A client can ask another question.</p>
+        <p>Read-only access prevents edits through the memory tools. An assistant with separate file or terminal access may still reach other data. Check its permissions, the account’s other users and the provider’s retention settings before you <a class="" href="../mcp/index.html">enable a connection</a>.</p>
         <h2>Keep a private copy</h2>
         <p>The SQLite files, reports and backups can contain readable personal text. Use a restricted, non-synced folder and device encryption. Review permissions separately for backups. Local processing by itself cannot protect against someone who can open your files.</p>
         <h2>Shared export?</h2>
@@ -31,7 +36,7 @@
         <pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre><p>Look for <code>held</code> with <code>"result": null</code>. This checks a synthetic exclusion. Your own review still matters.</p>
     <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
     </div>
-    <hr><a class="" href="../mcp/index.html">Next &nbsp; / &nbsp; Connect an assistant &nbsp; →</a></article></div></main>
+    <hr><a class="" href="../mcp/index.html">Next &nbsp; / &nbsp; Connect Codex to chat history with MCP &nbsp; →</a></article></div></main>
 <footer class="wrap">
 <div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
 <p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>

@@ -25,7 +25,7 @@ One answer improved, 23 tied and none regressed. This is a small constructed com
 
 ## What you can run yourself
 
-Start at the top of the source ZIP with Python 3.11 or later. The local trial ran on Windows 11, x64, Python 3.12.14 and SQLite 3.53.1. Hosted CI and other operating systems have separate verification requirements.
+Start at the top of the source ZIP with Python 3.11 or later. The local trial ran on Windows 11, x64, Python 3.12.14 and SQLite 3.53.1. The [original main run](https://github.com/KaustavShinghal/personal-memory-builder/actions/runs/50992658857) and [v1.0.0 tag run](https://github.com/KaustavShinghal/personal-memory-builder/actions/runs/50993128080) each passed six automated jobs on Windows, Ubuntu and macOS with Python 3.11 and 3.13. These jobs exercise synthetic inputs. They do not measure human installation success or native assistant compatibility.
 
 | Check | Observation | Command |
 |---|---|---|
@@ -41,7 +41,9 @@ In one packaged run on a 16-logical-processor Windows machine, the repeated shor
 
 Three independent, fresh Codex assistant sessions started from the same packaged ZIP, each with a different invented export family and owner instructions. All three built a verified local installation, recovered the earlier and current choices and an exception, identified an unknown, excluded a shared-account conversation, tested a generated client command and revoked access. Each initial snapshot contained two conversations and six messages. On complete replacement and separate restore, each contained one conversation and four messages. The withdrawn phrase was absent from both copies. Old snapshots remained readable on disk. A missing ID loses its prior approval but cannot be manually excluded in a review list where it no longer appears.
 
-These were guided, scripted terminal exercises on the same Windows machine. The assistants received the interpreter location, a private test directory, fictional owner answers and the public instructions. They could use the local shell. Isolation came from separate directories and instructions, not separate computers. They did not operate a native file picker or log in to other products. The release gained packaging notices and guide clarifications afterward. The runtime and fixture bytes were unchanged.
+These sessions used an **earlier ZIP** on one Windows machine. The assistants received the interpreter location, separate test directories, fictional owner answers and the public instructions. They could use the local shell. They did not operate a native file picker or log in to other products.
+
+**Correction to the original release notes in this file.** The runtime changed after those sessions. The [release changes](https://github.com/KaustavShinghal/personal-memory-builder/compare/2cadb1b...fb1ea40) tightened checks for conflicting Claude branches, malformed exclusions and attempts to write into an existing snapshot. Three **scripted** installation workflows then passed 20 command checks each on the final installation ZIP, one workflow per export family. No independent human installation rate was measured.
 
 - The Codex CLI 0.179.0 app-server loaded a disposable project configuration and listed 23 tools. Six direct calls checked the catalog’s underlying archive, original passages, correction, rehearsal, exclusion and time cutoff. Windows initially denied subprocess launch inside a restricted test environment. A retry with a separate test profile succeeded. Disconnect revoked the test grant. The client trial made no model turn.
 - The generated Claude Code configuration was parsed and exercised over the underlying stdio transport. Claude Code itself, Claude Desktop, Gemini CLI, hosted ChatGPT and unattended remote access were not verified. See [connection guide](MCP_SERVER.md).

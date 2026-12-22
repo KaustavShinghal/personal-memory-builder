@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Can I send Harbor to print? · Personal Memory Builder</title>
-<meta name="description" content="Replay a fictional decision and inspect the evidence behind each answer.">
-<meta property="og:type" content="website"><meta property="og:title" content="Can I send Harbor to print? · Personal Memory Builder">
-<meta property="og:description" content="Replay a fictional decision and inspect the evidence behind each answer."><meta property="og:image" content="../assets/social.png">
+<meta name="referrer" content="no-referrer"><title>Trace a changed decision to the original AI chat · Personal Memory Builder</title>
+<meta name="description" content="Compare what an assistant suggested with what the owner decided. Inspect dated messages in a fictional chat archive without an account or upload.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Personal Memory Builder">
+<meta property="og:title" content="Trace a changed decision to the original AI chat · Personal Memory Builder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:description" content="Compare what an assistant suggested with what the owner decided. Inspect dated messages in a fictional chat archive without an account or upload."><meta property="og:image" content="../assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
@@ -17,9 +19,9 @@
 <nav id="links" aria-label="Primary"><a class="selected" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Docs</a><a class="" href="../privacy/index.html">Privacy</a><a class="" href="../research/index.html">Research</a><a class="button" href="../quickstart/index.html">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap demo">
-    <span class="label">Fictional archive &nbsp; / &nbsp; Replay</span>
+    <span class="label">Fictional replay &nbsp; / &nbsp; No upload or account</span>
     <h1>Can I send Harbor to print?</h1>
-    <p>Select a claim to see its source. These written examples interpret recorded tool results.</p>
+    <p>Select a claim to read its source. Compare the original plan with the correction. These answers illustrate recorded tool results.</p>
     <div class="switcher" hidden><div role="group" aria-label="Choose a case"><button type="button" data-choice="first">01 Jan · Original</button><button type="button" data-choice="latest">03 Jan · Correction</button><button type="button" data-choice="compare">Compare Orchard</button><button type="button" data-choice="more">Another case</button></div>
     <button type="button" id="reset">↺ Reset</button></div>
     <div role="status" class="sr" id="announce"></div>
@@ -78,7 +80,8 @@
     </div><details><summary>How it worked</summary><p>During the site build, Python screened the fictional export and queried a local SQLite index through the same functions that serve MCP requests. This page replays selected fields. Open the <a class="" href="../trace.json">recorded retrieval results</a> for exact arguments and excerpts.</p>
     <ul><li><code>read_conversation</code> · {&quot;chat_id&quot;: &quot;fulmar&quot;, &quot;center_node&quot;: &quot;f2&quot;}</li><li><code>get_source_message</code> · {&quot;chat_id&quot;: &quot;anchor&quot;, &quot;node&quot;: &quot;a1&quot;}</li><li><code>get_source_message</code> · {&quot;chat_id&quot;: &quot;jetty&quot;, &quot;node&quot;: &quot;j1&quot;, &quot;include_alternate&quot;: true}</li></ul><p>To rerun every call, use the project root and Python 3.11+ with SQLite FTS5.</p><pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre></details></section>
     <div class="buttons"><a class="button" href="../quickstart/index.html">Try on my computer</a>
-    <a class="" href="../evaluation/index.html">Reproduce the checks</a></div></div></main>
+    <a class="" href="../evaluation/index.html">Reproduce the checks</a></div>
+    </div></main>
 <footer class="wrap">
 <div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
 <p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>

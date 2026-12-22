@@ -3,7 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Check the evidence · Personal Memory Builder</title>
 <meta name="description" content="Reproduce the retrieval tests and look for gaps in an assistant’s answer.">
-<meta property="og:type" content="website"><meta property="og:title" content="Check the evidence · Personal Memory Builder">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Personal Memory Builder">
+<meta property="og:title" content="Check the evidence · Personal Memory Builder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta property="og:description" content="Reproduce the retrieval tests and look for gaps in an assistant’s answer."><meta property="og:image" content="../assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">
@@ -17,7 +19,7 @@
 <nav id="links" aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Docs</a><a class="" href="../privacy/index.html">Privacy</a><a class="" href="../research/index.html">Research</a><a class="button" href="../quickstart/index.html">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap reading">
-    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="selected" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build a local AI memory without an API key</a><a class="" href="../import/index.html">Search ChatGPT and Claude exports together</a><a class="" href="../privacy/index.html">What stays on my computer?</a><a class="" href="../mcp/index.html">Connect Codex to chat history with MCP</a><a class="" href="../decisions/index.html">Which instructions still apply?</a><a class="selected" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
     <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Check the evidence</h1>
     <p>Run the supplied checks on fictional messages. They test whether retrieval recovered particular sources or withheld information.</p>
         <div class="score"><span class="label">Harbor &nbsp; / &nbsp; build-time check</span><h2>8 of 8 cases passed across 14 assertions.</h2></div>
@@ -29,6 +31,7 @@
         <p>No model writes an answer during this run. A reader could still cite the assistant’s rehearsal as proof of a real success. These tiny public fixtures cannot estimate accuracy on new accounts or unseen questions.</p>
         <h2>What happened on harder questions?</h2>
         <p>On a separate frozen set of 24 fictional questions, an interim build delivered complete evidence for 23, compared with 22 for the earlier portable pilot. A blinded model grader accepted 22 answers for the new build and 21 for the pilot. Both missed an earlier prediction in one answer and failed to name the options in an ambiguous request. One extra pass on a small test is weak evidence. Subsequent fixes make this a development result. See docs/RESULTS.md in the source distribution for methods and limits.</p>
+        <p>Three fresh assistant sessions used an earlier ZIP. After changes to the importer and snapshot protections, three scripted installation workflows passed 20 command checks each on the published ZIP. These tests used fictional inputs. </p>
         <h2>Test your own archive</h2>
         <p>Before tuning, write down expected sources, dates, roles, exclusions and unknowns privately. Save the first run, count missing evidence separately from incorrect answers and hold back new questions for the next build. Retest after any change to approvals.</p>
     <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>

@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Connect an assistant · Personal Memory Builder</title>
-<meta name="description" content="Give a compatible Model Context Protocol (MCP) client read-only access.">
-<meta property="og:type" content="website"><meta property="og:title" content="Connect an assistant · Personal Memory Builder">
-<meta property="og:description" content="Give a compatible Model Context Protocol (MCP) client read-only access."><meta property="og:image" content="../assets/social.png">
+<meta name="referrer" content="no-referrer"><title>Connect Codex to chat history with MCP · Personal Memory Builder</title>
+<meta name="description" content="Import a fictional Codex session, preview a read-only MCP connection, check a dated source and verify that access ends after disconnecting.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Personal Memory Builder">
+<meta property="og:title" content="Connect Codex to chat history with MCP · Personal Memory Builder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:description" content="Import a fictional Codex session, preview a read-only MCP connection, check a dated source and verify that access ends after disconnecting."><meta property="og:image" content="../assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
@@ -17,27 +19,41 @@
 <nav id="links" aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Docs</a><a class="" href="../privacy/index.html">Privacy</a><a class="" href="../research/index.html">Research</a><a class="button" href="../quickstart/index.html">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap reading">
-    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="selected" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
-    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Connect an assistant</h1>
-    <p>A compatible local client can start the read-only server over standard input and output (stdio). A client that requires a public URL cannot connect directly. Import support for a platform does not establish client compatibility.</p>
-        <h2>Check before connecting</h2>
-        <p>Start in the source folder with a <a class="" href="../quickstart/index.html">verified guided build</a>. Check the local tool catalog.</p>
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build a local AI memory without an API key</a><a class="" href="../import/index.html">Search ChatGPT and Claude exports together</a><a class="" href="../privacy/index.html">What stays on my computer?</a><a class="selected" href="../mcp/index.html">Connect Codex to chat history with MCP</a><a class="" href="../decisions/index.html">Which instructions still apply?</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Connect Codex to chat history with MCP</h1>
+    <p>Importing a Codex session lets you search its history locally. Connecting Codex through the Model Context Protocol (MCP) is a separate choice. It gives a client read-only access to your whole approved snapshot, including chats from other services.</p>
+        <h2>1. Try a Codex session offline</h2>
+        <p>Already have a <a class="" href="../quickstart/index.html">verified snapshot</a>? Skip to step 2. Otherwise save these two fictional records as <code>rollout-sample.jsonl</code> in a separate folder. Use UTF-8 plain text with one JSON object per line.</p>
+        <pre><code>{&quot;type&quot;:&quot;session_meta&quot;,&quot;payload&quot;:{&quot;id&quot;:&quot;layout&quot;}}
+{&quot;type&quot;:&quot;event_msg&quot;,&quot;timestamp&quot;:&quot;2025-01-06T10:00:00Z&quot;,&quot;payload&quot;:{&quot;type&quot;:&quot;user_message&quot;,&quot;message&quot;:&quot;Harbor needs a margin test before the next rehearsal.&quot;}}</code></pre>
+        <p>In the extracted software folder, run setup. Enter the absolute path of a new folder under an existing private directory. Let setup create the folder. Leave the client blank, enter <code>codex</code>, select the sample and press Enter at the next format prompt.</p>
+        <pre><code>python -I -B -X utf8 builder.py setup</code></pre>
+        <p>Use <code>v 1</code> to check the one message. If it matches, enter <code>a 1</code>, then <code>b</code> and <code>build</code>. Replace <code>PRIVATE_HOME</code> throughout with the absolute path of the new directory.</p>
+        <pre><code>python -I -B -X utf8 builder.py check --home &quot;PRIVATE_HOME&quot; --search</code></pre>
+        <p>Search for <code>margin test</code>. Expect a user message on January 6, 2025 from <code>codex:layout</code>. Press Enter on a blank line to finish. This works without opening Codex. For real archives, select only completed sessions you own. <a class="" href="../import/index.html">Check supported formats</a>.</p>
+        <h2>2. Preview the connection</h2>
+        <p>Run these commands in the software folder. Use the absolute path of the snapshot’s private setup directory for <code>PRIVATE_HOME</code>. A compatible client starts the local server over standard input and output (stdio). A client requiring a public URL cannot connect directly.</p>
         <pre><code>python -I -B -X utf8 builder.py catalog</code></pre>
         <p>Expect 23 definitions, including <code>get_task_context</code>, <code>read_conversation</code> and <code>get_source_message</code>.</p>
-        <h2>Preview the client configuration</h2>
-        <p>Replace <code>PRIVATE_HOME</code> with the absolute directory from setup. The guided configuration targets are <code>codex</code> and <code>claude-code</code>. Confirm the installed client supports this configuration before use.</p>
         <pre><code>python -I -B -X utf8 builder.py connect --home &quot;PRIVATE_HOME&quot; --client codex --dry-run</code></pre>
-        <p>Read the preview. Only after approving full eligible archive access, replace <code>--dry-run</code> with <code>--approve-full</code>. Open the generated project in a trusted client. Review any prompt before enabling a server.</p>
+        <p>Inspect the proposed project, command, counts and disconnect instructions privately. For Claude Code use <code>--client claude-code</code> in each client command. Confirm the installed client supports the configuration.</p>
+        <h2>3. Approve and check the scope</h2>
+        <p>Continue only if you trust this client with <a class="" href="../privacy/index.html">everything in that snapshot</a>. It can forward messages to its provider. To grant access, run the preview command again with <code>--approve-full</code> in place of <code>--dry-run</code>. This creates a dedicated project. Check the connection locally.</p>
         <pre><code>python -I -B -X utf8 builder.py test-connection --home &quot;PRIVATE_HOME&quot; --client codex</code></pre>
-        <p>The local probe checks the protocol. In a separate test, Codex CLI 0.179.0 on Windows listed 23 tools and completed six synthetic calls through its app-server. No model turn was run. Claude Code was checked at the configuration and protocol level only. Independently start a fresh client session. Ask for one known message with its date and speaker, then a withheld one. Stop on unexpected evidence.</p>
-        <h2>Disconnect</h2>
+        <p>The probe verifies the tool list and archive totals without starting a model. For a client check, review the generated configuration and open only the printed project in a fresh session. Check any trust prompts. Try this question with the sample.</p>
+        <pre><code>Use the new memory server. Check the archive totals, then find the original margin test request. Who made it, on what date, and did the test pass? Cite the source.</code></pre>
+        <p>With the sample, expect one conversation and one message. The user requested a test on January 6. Its outcome is unknown. If you skipped step 1, substitute a question and expected counts from your own verified snapshot. Compare the original excerpt with your local search. If results come from another archive, disconnect and check other enabled servers.</p>
+        <p>In a separate test on Windows, Codex CLI 0.179.0 listed 23 tools and completed six synthetic calls through its app-server. No model turn was run. Claude Code was checked at the configuration and protocol level only.</p>
+        <h2>4. Verify revocation</h2>
         <pre><code>python -I -B -X utf8 builder.py disconnect --home &quot;PRIVATE_HOME&quot; --client codex</code></pre>
-        <p>Close the client and confirm the connection no longer works. Previously exposed excerpts can persist in client history.</p>
+        <p>After revocation, repeat the previously successful probe.</p>
+        <pre><code>python -I -B -X utf8 builder.py test-connection --home &quot;PRIVATE_HOME&quot; --client codex</code></pre>
+        <p>Expect the probe to fail because the grant is gone. A missing-file error can be normal here. Restart the client and confirm the old connection can no longer retrieve the message. If it still works, stop and inspect other configurations. Old transcripts and provider logs may retain earlier excerpts.</p>
         <h2>What if my laptop is off?</h2>
         <p>The local service needs a running machine. Remote access is outside this release. It would require separate hosting, authentication, client compatibility checks, a budget and a way to revoke access. Never expose the local server directly.</p>
     <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
     </div>
-    <hr><a class="" href="../decisions/index.html">Next &nbsp; / &nbsp; Read a changing decision &nbsp; →</a></article></div></main>
+    <hr><a class="" href="../decisions/index.html">Next &nbsp; / &nbsp; Which instructions still apply? &nbsp; →</a></article></div></main>
 <footer class="wrap">
 <div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
 <p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>

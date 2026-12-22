@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Which exports can I use? · Personal Memory Builder</title>
-<meta name="description" content="Combine supported ChatGPT, Claude and Codex text in one local index.">
-<meta property="og:type" content="website"><meta property="og:title" content="Which exports can I use? · Personal Memory Builder">
-<meta property="og:description" content="Combine supported ChatGPT, Claude and Codex text in one local index."><meta property="og:image" content="../assets/social.png">
+<meta name="referrer" content="no-referrer"><title>Search ChatGPT and Claude exports together · Personal Memory Builder</title>
+<meta name="description" content="Combine two fictional exports in one local index. Check the original dates, verify a held chat stays out and learn which formats work.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Personal Memory Builder">
+<meta property="og:title" content="Search ChatGPT and Claude exports together · Personal Memory Builder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:description" content="Combine two fictional exports in one local index. Check the original dates, verify a held chat stays out and learn which formats work."><meta property="og:image" content="../assets/social.png">
 <meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
@@ -17,23 +19,53 @@
 <nav id="links" aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Docs</a><a class="" href="../privacy/index.html">Privacy</a><a class="" href="../research/index.html">Research</a><a class="button" href="../quickstart/index.html">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap reading">
-    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build your first memory</a><a class="selected" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
-    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Which exports can I use?</h1>
-    <p>Choose your local export files during <a class="" href="../quickstart/index.html">guided setup</a>. Use one owner per index. Keep the originals unchanged and review skipped records before you rely on the result.</p>
+    <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="" href="../quickstart/index.html">Build a local AI memory without an API key</a><a class="selected" href="../import/index.html">Search ChatGPT and Claude exports together</a><a class="" href="../privacy/index.html">What stays on my computer?</a><a class="" href="../mcp/index.html">Connect Codex to chat history with MCP</a><a class="" href="../decisions/index.html">Which instructions still apply?</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
+    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Search ChatGPT and Claude exports together</h1>
+    <p>Choose both files in one local setup. Keep one owner per index. You can search the approved messages across services and still see where each one came from.</p>
+        <h2>Try two fictional exports</h2>
+        <p>What materials does Harbor need? The cover choice lives in ChatGPT. A separate Claude conversation adds the envelope. Try recovering both without an API key or a real account.</p>
+        <p>Follow the <a class="" href="../quickstart/index.html">download and Python checks</a>. In a separate folder, make a ZIP called <code>chatgpt.zip</code> with a single file named <code>conversations.json</code> at its root. Copy the file from <code>examples</code> and leave the enclosing folder out of the ZIP. Alternatively, copy the JSON into your input folder and select it directly.</p>
+        <p>Save this second sample as a plain UTF-8 file named <code>claude.json</code> alongside the ZIP.</p>
+        <pre><code>[
+  {
+    &quot;uuid&quot;: &quot;mail&quot;,
+    &quot;name&quot;: &quot;Envelopes&quot;,
+    &quot;chat_messages&quot;: [
+      {
+        &quot;uuid&quot;: &quot;m1&quot;,
+        &quot;sender&quot;: &quot;human&quot;,
+        &quot;created_at&quot;: &quot;2025-01-04T09:00:00Z&quot;,
+        &quot;text&quot;: &quot;For Harbor use a kraft envelope. Wait for a signed proof.&quot;
+      }
+    ]
+  }
+]</code></pre>
+        <p>Run this from the folder containing <code>builder.py</code>. Name a new folder inside an existing private directory outside the software and input folders. Use its absolute path and let setup create it. Leave the client blank.</p>
+        <pre><code>python -I -B -X utf8 builder.py setup</code></pre>
+        <p>Choose <code>chatgpt</code> and the ZIP, then <code>claude</code> and the JSON. Press Enter at the next format prompt. Expect four conversations, six messages and zero approvals.</p>
+        <p>Type <code>t</code> to show titles. Use <code>v 1</code> to read a row and <code>a 1</code> to approve it, replacing 1 with its displayed number each time. Approve only Harbor, Orchard and Envelopes. Leave Held untouched. Type <code>b</code> and check for three approved conversations, five eligible messages and one held chat. Type <code>build</code> if the counts match.</p>
+        <h2>Check both originals</h2>
+        <p>Replace <code>PRIVATE_HOME</code> with your new directory’s absolute path. Enter these phrases one at a time, then press Enter on a blank line.</p>
+        <pre><code>python -I -B -X utf8 builder.py check --home &quot;PRIVATE_HOME&quot; --search</code></pre>
+        <ul><li><code>amber covers</code> returns the January 3, 2025 correction from <code>harbor/h3/0</code>.</li>
+        <li><code>kraft envelope</code> returns the January 4 user message from <code>claude:mail/m1/0</code>.</li>
+        <li><code>synthetic exclusion marker</code> should have no match. That phrase occurs only in Held.</li></ul>
+        <p>Try <code>printing now</code>. It appears in the export, yet this search finds nothing because it checks the user’s words. The assistant made that suggestion. See <a class="" href="../decisions/index.html">why the speaker matters</a>.</p>
+        <h2>Use your own exports</h2>
+        <p>Start a separate setup with files you have permission to process. Preserve the originals and compare the private inventory to each source. </p>
         <h2>ChatGPT</h2>
         <p>Select a conversation JSON list or a ZIP containing <code>conversations.json</code> or numbered <code>conversations-*.json</code> shards. The reader follows the active branch back from <code>current_node</code>. Missing paths, hidden turns and alternate replies can account for gaps.</p>
         <h2>Claude</h2>
         <p>Use account-export conversation JSON with <code>chat_messages</code> or a ZIP containing <code>conversations.json</code>. Flat lists retain export order. For a tree without an explicit current leaf, a unique latest leaf is a heuristic. Verify it against the conversation. Local session JSONL is a different format.</p>
         <h2>Codex</h2>
-        <p>Choose rollout JSONL or a ZIP of rollouts with session metadata. Put segments for one session in the same ZIP. Missing headers, ambiguous splits, delegated sessions and replay-only forks can leave holes. Check a visible original before treating coverage as complete.</p>
+        <p>Choose <a class="" href="../mcp/index.html">Codex rollout JSONL</a> or a ZIP of rollouts with session metadata. Put segments for one session in the same ZIP. Missing headers, ambiguous splits, delegated sessions and replay-only forks can leave holes. Check a visible original before treating coverage as complete.</p>
         <h2>Combining exports</h2>
         <p>Start with a known dated message from each product. Check its original speaker and UTC date. Matching content across tools may be separate records. Repeated IDs within one file can be excluded. Across files, identical copies of the same platform ID count once. Resolve conflicting revisions before rebuilding.</p>
         <p>This is a text archive. Attachments, arbitrary email and native Gemini exports are outside these three readers. Review the private inventory for excluded or undated messages and shared-account content.</p>
-        <pre><code>python -I -B -X utf8 builder.py setup</code></pre>
-        <p>With Python 3.11+ in the source folder, expect a guided selection and review before indexing. Compare the counts to each original file.</p>
+        <p>Read <a class="" href="../privacy/index.html">what a connected assistant can access</a> before sharing a snapshot.</p>
     <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
     </div>
-    <hr><a class="" href="../privacy/index.html">Next &nbsp; / &nbsp; What leaves my computer? &nbsp; →</a></article></div></main>
+    <hr><a class="" href="../privacy/index.html">Next &nbsp; / &nbsp; What stays on my computer? &nbsp; →</a></article></div></main>
 <footer class="wrap">
 <div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
 <p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>
