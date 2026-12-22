@@ -1,0 +1,92 @@
+name: Reproduce and optionally publish Python 1.0.0
+"on":
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish verified 1.0.0 to PyPI after environment review"
+        type: boolean
+        required: true
+        default: false
+permissions: {}
+concurrency:
+  group: pypi-personal-memory-builder-1.0.0
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    if: github.repository == 'KaustavShinghal/personal-memory-builder' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: fb1ea40cf1db045a61694fe5959d99dd149bb66c
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build with pinned dependencies in disposable source
+        shell: pwsh
+        env:
+          SOURCE_DATE_EPOCH: "1767225600"
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((git rev-parse HEAD) -ne "fb1ea40cf1db045a61694fe5959d99dd149bb66c") {throw "Wrong source"}
+          @"
+          setuptools==84.2.1 --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
+          pip==26.2.2 --hash=sha256:fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70
+          packaging==26.3 --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
+          wheel==0.48.0 --hash=sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab
+          "@ | Set-Content -Encoding ascii "$env:RUNNER_TEMP/build-deps.txt"
+          python -I -B -m venv "$env:RUNNER_TEMP/toolchain"
+          $py = "$env:RUNNER_TEMP/toolchain/Scripts/python.exe"
+          & $py -I -B -m pip --isolated install --only-binary=:all: --require-hashes --no-cache-dir --disable-pip-version-check -r "$env:RUNNER_TEMP/build-deps.txt"
+          & $py -I -B -X utf8 builder.py doctor
+          & $py -I -B -X utf8 builder.py demo
+          & $py -I -B -m pip --isolated wheel --no-cache-dir --no-index --no-build-isolation --no-deps --wheel-dir dist .
+          & $py -B setup.py sdist --dist-dir dist
+          $w = "dist/personal_memory_builder-1.0.0-py3-none-any.whl"
+          $s = "dist/personal_memory_builder-1.0.0.tar.gz"
+          if ((Get-FileHash $w).Hash -ne "281eb1efc32d8fe748a776090a9e90adc44a308fecb1fae0788ef940bc9be57c") {throw "Wheel mismatch"}
+          if ((Get-FileHash $s).Hash -ne "8722682e0bbb6892e83361756626699aa44c7520b64fd4200b96dae9319279d6") {throw "Source mismatch"}
+          if (@(Get-ChildItem -Force dist).Count -ne 2) {throw "Unexpected output"}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pmb-frozen-1.0.0
+          path: dist/
+          retention-days: 2
+          if-no-files-found: error
+  release:
+    needs: reproduce
+    if: inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'KaustavShinghal/personal-memory-builder'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/personal-memory-builder/1.0.0/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pmb-frozen-1.0.0
+          path: dist/
+      - name: Verify both exact files without running package code
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          test "$(find . -mindepth 1 | wc -l)" -eq 2
+          test "$(find . -type f | wc -l)" -eq 2
+          sha256sum --strict --check - <<'HASH'
+          281eb1efc32d8fe748a776090a9e90adc44a308fecb1fae0788ef940bc9be57c  personal_memory_builder-1.0.0-py3-none-any.whl
+          8722682e0bbb6892e83361756626699aa44c7520b64fd4200b96dae9319279d6  personal_memory_builder-1.0.0.tar.gz
+          HASH
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
+          attestations: true
+          verify-metadata: true
+          skip-existing: false
