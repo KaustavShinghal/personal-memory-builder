@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 630">
+<title>Layers of conversation forming a single memory</title>
+<defs>
+<linearGradient id="edge"><stop stop-color="#5170a2"/><stop offset=".02" stop-color="#c4d4ed"/><stop offset=".08" stop-color="white"/><stop offset=".29" stop-color="#7895ba"/><stop offset=".31" stop-color="#d4e4ff"/><stop offset=".46" stop-color="#87a8da"/><stop offset=".49" stop-color="#6888b6"/><stop offset=".501" stop-color="white"/><stop offset=".513" stop-color="#466198"/><stop offset=".67" stop-color="#b8ccf3"/><stop offset=".73" stop-color="#f8fbff"/><stop offset=".975" stop-color="#829bc6"/><stop offset="1" stop-color="#dbeaff"/></linearGradient>
+<linearGradient id="glass" x1="0" y1=".3" x2="1" y2=".7"><stop stop-color="#f9fbff"/><stop offset=".34" stop-color="#ccdefa"/><stop offset=".59" stop-color="#eef6ff"/><stop offset=".87" stop-color="#ffffff"/><stop offset="1" stop-color="#bccfea"/></linearGradient>
+<linearGradient id="azure" x2=".8" y2="1"><stop stop-color="#032dfe"/><stop offset=".43" stop-color="#247aff"/><stop offset=".76" stop-color="#004aff"/><stop offset="1" stop-color="#0022c0"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#0144fe"/><stop offset=".03" stop-color="#88f3ff"/><stop offset=".12" stop-color="#005eff"/><stop offset=".33" stop-color="#1737fd"/><stop offset=".48" stop-color="#008cff"/><stop offset=".5" stop-color="#8ffaff"/><stop offset=".52" stop-color="#0027cc"/><stop offset=".59" stop-color="#000ab9"/><stop offset=".89" stop-color="#0074ff"/><stop offset="1" stop-color="#002bff"/></linearGradient>
+<linearGradient id="veil" x2=".34" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#bfd7ff" stop-opacity=".85"/></linearGradient>
+<linearGradient id="ink" x2=".5" y2="1"><stop stop-color="#69bbff"/><stop offset=".45" stop-color="#0f65ff"/><stop offset="1" stop-color="#003ad9"/></linearGradient>
+<pattern id="dots" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 4H.1M7 0h.1M7 8h.1M14 4h-.1" stroke="white" stroke-width="2.4" stroke-linecap="round"/></pattern>
+<pattern id="wire" width="32" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 32 18M0 18 32 0" stroke="#325da6" opacity=".28" stroke-width=".7"/></pattern>
+<radialGradient id="fall"><stop stop-color="#526a9f" stop-opacity=".42"/><stop offset="1" stop-color="#c6d5f4" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="frost" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<path id="face" d="M-235-13 -28-129Q0-144 28-129L235-13Q258 0 235 13L28 129Q0 144-28 129L-235 13Q-258 0-235-13Z"/>
+<path id="wall" d="M-246.5 0Q-246.5 6-235 13L-28 129Q0 144 28 129L235 13Q246.5 6 246.5 0V11Q246.5 17 235 24L28 140Q0 155-28 140L-235 24Q-246.5 17-246.5 11Z"/>
+<clipPath id="cut"><use href="#face"/></clipPath>
+<g id="logo" transform="scale(4.3 2.45) translate(-24 -24)"><path d="M3 15 24 4l21 11-21 11zM3 24l6-3.2 15 7.9 15-7.9 6 3.2-21 11zM3 33l6-3.2 15 7.9 15-7.9 6 3.2-21 11z"/></g>
+</defs>
+<ellipse cx="350" cy="503" rx="321" ry="115" fill="url(#fall)"/>
+<g transform="translate(340 0)">
+<g stroke="#c6d4e8" stroke-width=".9" fill="none">
+<path d="M-338 384 56 606M-338 109 338 489M-338 489 338 109M-56 606 338 384M-316 246 85 20M-85 20 316 246" stroke-dasharray="4 5"/>
+<path d="M-236 155V462M236 155V462M0 32V592" stroke-dasharray="2 5"/>
+</g>
+<circle cx="-283" cy="140" r="4" fill="white" stroke="#7194de" stroke-width="1.4"/>
+<circle cx="283" cy="140" r="4" fill="white" stroke="#7194de" stroke-width="1.4"/>
+<circle cx="-283" cy="415" r="4" fill="white" stroke="#7194de" stroke-width="1.4"/>
+<circle cx="283" cy="415" r="4" fill="white" stroke="#7194de" stroke-width="1.4"/>
+<circle cx="0" cy="574" r="4" fill="white" stroke="#7194de" stroke-width="1.4"/>
+<circle cx="0" cy="69" r="4" fill="white" stroke="#7194de" stroke-width="1.4"/>
+<use href="#face" y="456" fill="#42629d" filter="url(#soft)" opacity=".29"/>
+<g transform="translate(0 420)">
+<use href="#face" y="11" stroke="url(#edge)" stroke-width="1.8" fill="url(#glass)" fill-opacity=".23"/>
+<use href="#wall" fill="url(#edge)" opacity=".96"/>
+<use href="#face" fill="url(#glass)" fill-opacity="0.6" stroke="url(#edge)" stroke-width="1.6"/>
+<g clip-path="url(#cut)">
+<use href="#face" fill="url(#wire)"/>
+<use href="#face" y="-52" fill="#46608e" opacity="0.25" filter="url(#soft)"/>
+</g><use href="#face" stroke="white" y="1" stroke-width="2.2" fill="none" opacity=".86"/><use href="#face" transform="scale(.97)" stroke="#fff" stroke-width="1.2" fill="none" opacity=".84"/></g>
+<g transform="translate(0 365)">
+<use href="#face" y="11" stroke="url(#edge)" stroke-width="1.8" fill="url(#glass)" fill-opacity=".23"/>
+<use href="#wall" fill="url(#edge)" opacity=".96"/>
+<use href="#face" fill="url(#glass)" fill-opacity="0.6" stroke="url(#edge)" stroke-width="1.6"/>
+<g clip-path="url(#cut)">
+<use href="#face" fill="url(#wire)"/>
+<use href="#face" y="-52" fill="#084cff" opacity="0.69" filter="url(#soft)"/>
+</g><use href="#face" stroke="white" y="1" stroke-width="2.2" fill="none" opacity=".86"/><use href="#face" transform="scale(.97)" stroke="#fff" stroke-width="1.2" fill="none" opacity=".84"/></g>
+<g transform="translate(0 310)">
+<use href="#face" fill="#006bff" filter="url(#soft)" opacity=".75" y="20"/>
+<use href="#face" y="11" stroke="url(#rim)" stroke-width="1.8" fill="url(#azure)" fill-opacity=".23"/>
+<use href="#wall" fill="url(#rim)" opacity=".96"/>
+<use href="#face" fill="url(#azure)" fill-opacity="1" stroke="url(#rim)" stroke-width="1.6"/>
+<g clip-path="url(#cut)">
+<use href="#face" fill="url(#dots)" opacity=".8"/>
+</g><use href="#face" stroke="white" y="1" stroke-width="2.2" fill="none" opacity=".86"/><use href="#face" transform="scale(.97)" stroke="#fff" stroke-width="1.2" fill="none" opacity=".84"/></g>
+<g transform="translate(0 255)">
+<use href="#face" y="11" stroke="url(#edge)" stroke-width="1.8" fill="url(#glass)" fill-opacity=".23"/>
+<use href="#wall" fill="url(#edge)" opacity=".96"/>
+<use href="#face" fill="url(#glass)" fill-opacity="0.6" stroke="url(#edge)" stroke-width="1.6"/>
+<g clip-path="url(#cut)">
+<use href="#face" fill="url(#wire)"/>
+<use href="#face" y="-52" fill="#46608e" opacity="0.25" filter="url(#soft)"/>
+<use href="#face" y="55" fill="#1363ff" opacity=".58" filter="url(#soft)"/>
+</g><use href="#face" stroke="white" y="1" stroke-width="2.2" fill="none" opacity=".86"/><use href="#face" transform="scale(.97)" stroke="#fff" stroke-width="1.2" fill="none" opacity=".84"/></g>
+<g transform="translate(0 180)">
+<use href="#face" y="11" stroke="url(#edge)" stroke-width="1.8" fill="url(#glass)" fill-opacity=".23"/>
+<use href="#wall" fill="url(#edge)" opacity=".96"/>
+<use href="#face" fill="url(#glass)" fill-opacity="0.6" stroke="url(#edge)" stroke-width="1.6"/>
+<g clip-path="url(#cut)">
+<use href="#face" fill="url(#veil)"/><use href="#face" y="75" fill="#3b81ff" filter="url(#soft)" opacity=".25"/><use href="#logo" y="8" fill="#345cce" filter="url(#frost)" opacity=".4"/><use href="#logo" y="3" fill="#fff"/><use href="#logo" fill="url(#ink)"/>
+</g><use href="#face" stroke="white" y="1" stroke-width="2.2" fill="none" opacity=".86"/><use href="#face" transform="scale(.97)" stroke="#fff" stroke-width="1.2" fill="none" opacity=".84"/></g>
+</g></svg>

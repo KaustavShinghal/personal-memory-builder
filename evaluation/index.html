@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Check the evidence · Personal Memory Builder</title>
+<meta name="description" content="Reproduce the retrieval tests and look for gaps in an assistant’s answer."><link rel="canonical" href="https://kaustavshinghal.github.io/personal-memory-builder/evaluation/"><meta property="og:url" content="https://kaustavshinghal.github.io/personal-memory-builder/evaluation/">
+<meta property="og:type" content="website"><meta property="og:title" content="Check the evidence · Personal Memory Builder">
+<meta property="og:description" content="Reproduce the retrieval tests and look for gaps in an assistant’s answer."><meta property="og:image" content="https://kaustavshinghal.github.io/personal-memory-builder/assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<button id="toggle" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<nav id="links" aria-label="Primary"><a class="" href="../demo/">Demo</a><a class="" href="../guide/">Docs</a><a class="" href="../privacy/">Privacy</a><a class="" href="../research/">Research</a><a class="" href="https://github.com/KaustavShinghal/personal-memory-builder">GitHub</a><a class="button" href="../quickstart/">Get started</a></nav>
+</header>
+<main id="main"><div class="wrap reading">
+    <aside><a class="" href="../guide/">← &nbsp; Field guide</a><a class="" href="../quickstart/">Build your first memory</a><a class="" href="../import/">Which exports can I use?</a><a class="" href="../privacy/">What leaves my computer?</a><a class="" href="../mcp/">Connect an assistant</a><a class="" href="../decisions/">Read a changing decision</a><a class="selected" href="../evaluation/">Check the evidence</a><a class="" href="../research/">What does the research show?</a><a class="" href="../troubleshooting/">Troubleshoot a local build</a></aside>
+    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Check the evidence</h1>
+    <p>Run the supplied checks on fictional messages. They test whether retrieval recovered particular sources or withheld information.</p>
+        <div class="score"><span class="label">Harbor &nbsp; / &nbsp; build-time check</span><h2>8 of 8 cases passed across 14 assertions.</h2></div>
+        <p>The cases cover a correction, date cutoff, nearby replies, two projects, excluded content, an ambiguous question and linked evidence. The score comes from <code>evaluate.test_cases</code> with <code>examples/checks.json</code>.</p>
+        <h2>Repeat the run</h2>
+        <p>Use Python 3.11+ with SQLite FTS5 from the source folder. The replay builds temporary indexes and runs the checks against one of them.</p>
+        <pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre><p>Compare the <code>harbor</code> counts and the selected source fields to the <a class="" href="../trace.json">recorded results</a>. The extra bindery case exercises an outdated condition, ambiguity and a denied lookup separately from the score.</p>
+        <h2>What this misses</h2>
+        <p>No model writes an answer during this run. A reader could still cite the assistant’s rehearsal as proof of a real success. These tiny public fixtures cannot estimate accuracy on new accounts or unseen questions.</p>
+        <h2>What happened on harder questions?</h2>
+        <p>On a separate frozen set of 24 fictional questions, an interim build delivered complete evidence for 23, compared with 22 for the earlier portable pilot. A blinded model grader accepted 22 answers for the new build and 21 for the pilot. Both missed an earlier prediction in one answer and failed to name the options in an ambiguous request. One extra pass on a small test is weak evidence. Subsequent fixes make this a development result. See docs/RESULTS.md in the source distribution for methods and limits.</p>
+        <h2>Test your own archive</h2>
+        <p>Before tuning, write down expected sources, dates, roles, exclusions and unknowns privately. Save the first run, count missing evidence separately from incorrect answers and hold back new questions for the next build. Retest after any change to approvals.</p>
+    <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
+    <a class="" href="https://github.com/KaustavShinghal/personal-memory-builder/blob/v1.0.0/tools/build_site.py">Site source</a></div>
+    <hr><a class="" href="../research/">Next &nbsp; / &nbsp; What does the research show? &nbsp; →</a></article></div></main>
+<footer class="wrap">
+<div><a href="../" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>
+<nav aria-label="More"><a class="" href="../research/">Research</a><a class="" href="../troubleshooting/">Help</a><a class="" href="../capabilities.json">Capabilities</a><a class="" href="https://github.com/KaustavShinghal/personal-memory-builder">GitHub</a></nav></footer>
+</body></html>

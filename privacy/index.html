@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>What leaves my computer? · Personal Memory Builder</title>
+<meta name="description" content="Check where text goes, what a client can read and which steps can cost money."><link rel="canonical" href="https://kaustavshinghal.github.io/personal-memory-builder/privacy/"><meta property="og:url" content="https://kaustavshinghal.github.io/personal-memory-builder/privacy/">
+<meta property="og:type" content="website"><meta property="og:title" content="What leaves my computer? · Personal Memory Builder">
+<meta property="og:description" content="Check where text goes, what a client can read and which steps can cost money."><meta property="og:image" content="https://kaustavshinghal.github.io/personal-memory-builder/assets/social.png">
+<meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="../" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
+<button id="toggle" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<nav id="links" aria-label="Primary"><a class="" href="../demo/">Demo</a><a class="" href="../guide/">Docs</a><a class="selected" href="../privacy/">Privacy</a><a class="" href="../research/">Research</a><a class="" href="https://github.com/KaustavShinghal/personal-memory-builder">GitHub</a><a class="button" href="../quickstart/">Get started</a></nav>
+</header>
+<main id="main"><div class="wrap reading">
+    <aside><a class="" href="../guide/">← &nbsp; Field guide</a><a class="" href="../quickstart/">Build your first memory</a><a class="" href="../import/">Which exports can I use?</a><a class="selected" href="../privacy/">What leaves my computer?</a><a class="" href="../mcp/">Connect an assistant</a><a class="" href="../decisions/">Read a changing decision</a><a class="" href="../evaluation/">Check the evidence</a><a class="" href="../research/">What does the research show?</a><a class="" href="../troubleshooting/">Troubleshoot a local build</a></aside>
+    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>What leaves my computer?</h1>
+    <p>Offline indexing and local command-line queries stay on your computer. An approved client can retrieve every included message and derived summary through repeated queries. It may forward text to a provider. Check its settings and account before granting access.</p>
+        <figure><a href="../assets/architecture.svg"><img src="../assets/architecture.svg" width="900" height="420" alt="Selected text goes through review into local SQLite. A connected MCP client could forward eligible text to its model provider."></a></figure>
+        <h2>Keep a private copy</h2>
+        <p>The SQLite files, reports and backups can contain readable personal text. Use a restricted, non-synced folder and device encryption. Review permissions separately for backups. Local processing by itself cannot protect against someone who can open your files.</p>
+        <h2>Shared export?</h2>
+        <p>Hold uncertain conversations. Confirm authorship one conversation at a time and exclude anything outside scope. Automatic screening can miss private content. Disconnect readers before withdrawing a source. Rebuild, verify a denied lookup and check any earlier copies or provider histories separately.</p>
+        <h2>What costs money?</h2>
+        <p>No paid API is required for the local core. You supply the hardware and storage. Model subscriptions, optional external processing, hosting and backups can have separate costs. Staging excerpts for upload creates another sensitive copy. Obtain approval for the provider, content, retention and budget first.</p>
+        <h2>Try a withheld lookup</h2><p>Run this in the source folder with Python 3.11+ and SQLite FTS5. It uses only the fictional fixtures.</p>
+        <pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre><p>Look for <code>held</code> with <code>"result": null</code>. This checks a synthetic exclusion. Your own review still matters.</p>
+    <div class="refs"><a class="" href="../trace.json">Replay data</a><a class="" href="../capabilities.json">Capabilities</a>
+    <a class="" href="https://github.com/KaustavShinghal/personal-memory-builder/blob/v1.0.0/tools/build_site.py">Site source</a></div>
+    <hr><a class="" href="../mcp/">Next &nbsp; / &nbsp; Connect an assistant &nbsp; →</a></article></div></main>
+<footer class="wrap">
+<div><a href="../" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>
+<nav aria-label="More"><a class="" href="../research/">Research</a><a class="" href="../troubleshooting/">Help</a><a class="" href="../capabilities.json">Capabilities</a><a class="" href="https://github.com/KaustavShinghal/personal-memory-builder">GitHub</a></nav></footer>
+</body></html>
