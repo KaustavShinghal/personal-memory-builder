@@ -98,3 +98,38 @@ if (navigator.clipboard?.writeText) {
   }
 }
 
+const toggle = document.getElementById('toggle');
+if (toggle) {
+  const menu = document.getElementById('links');
+  const mobile = matchMedia('(max-width: 840px)');
+  function show(open) {
+    toggle.hidden = !mobile.matches;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = mobile.matches && !open;
+    toggle.textContent = open ? 'Close' : 'Menu';
+  }
+  toggle.addEventListener('click', () => show(menu.hidden));
+  mobile.addEventListener('change', () => show(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && !menu.hidden) {
+      show(false);
+      toggle.focus();
+    }
+  });
+  show(false);
+}
+
+const controls = document.querySelector('.controls');
+if (controls) {
+  const buttons = controls.querySelectorAll('[data-state]');
+  function pick(key) {
+    for (const el of document.querySelectorAll('[data-record]')) el.hidden = el.dataset.record !== key;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.state === key));
+  }
+  for (const button of buttons) button.addEventListener('click', () => {
+    pick(button.dataset.state);
+    history.replaceState({record: button.dataset.state}, '');
+  });
+  pick(Array.from(buttons).some(b => b.dataset.state === history.state?.record) ? history.state.record : 'h3');
+  controls.hidden = false;
+}

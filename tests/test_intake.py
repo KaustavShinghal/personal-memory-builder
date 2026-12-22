@@ -85,6 +85,44 @@ class IntakeTests(unittest.TestCase):
         self.assertNotIn('same',previews)
         self.assertEqual(plan['counts']['excluded'],1)
 
+    def test_unmatched_exclusions_stop_automatic_inclusion_of_provider_ids(self):
+        self.put('claude.json','claude',[{'uuid':'example','chat_messages':[
+            {'uuid':'a','sender':'human','text':'question','created_at':'2024-01-01T00:00:00Z'}]}])
+        path=self.root/'rollout.jsonl'
+        path.write_text('\n'.join(map(json.dumps,[
+            {'type':'session_meta','payload':{'id':'session'}},
+            {'type':'event_msg','timestamp':'2024-01-01T00:00:00Z',
+             'payload':{'type':'user_message','message':'question'}}])),encoding='utf-8')
+        self.cfg['sources'].append(dict(platform='codex',path=str(path)))
+        self.cfg['shared']=False
+        for key in ('example','session'):
+            self.cfg['exclude']=[key]
+            previews={'stale':[]}
+            with self.subTest(key=key), self.assertWarnsRegex(UserWarning,'exclusions'), \
+                    self.assertRaisesRegex(ValueError,'inventory chat_id'):
+                self.plan(previews=previews)
+            self.assertEqual(previews,{})
+        self.cfg['exclude']=['claude:example','codex:session','absent']
+        with self.assertWarnsRegex(UserWarning,'exclusions') as caught:
+            _,plan,rows=self.plan()
+        self.assertNotIn('absent',str(caught.warning))
+        self.assertEqual(plan['counts']['unmatched_exclusions'],1)
+        self.assertEqual(plan['counts']['excluded'],2)
+        self.assertEqual(rows,[])
+
+    def test_missing_chatgpt_exclusion_does_not_block_separately_reviewed_claude(self):
+        self.put('claude.json','claude',[{'uuid':'example','chat_messages':[
+            {'uuid':'a','sender':'human','text':'question','created_at':'2024-01-01T00:00:00Z'}]}])
+        self.cfg['exclude']=['example']
+        with self.assertWarnsRegex(UserWarning,'exclusions'):
+            _,plan,rows=self.plan()
+        self.assertEqual(rows,[])
+        self.cfg['allow']={'claude:example':plan['inventory'][0]['sha256']}
+        with self.assertWarnsRegex(UserWarning,'exclusions'):
+            _,plan,rows=self.plan()
+        self.assertEqual([row['id'] for row in rows],['claude:example'])
+        self.assertEqual(plan['counts']['unmatched_exclusions'],1)
+
     def test_synced_source_warns_and_destination_rejected(self):
         source=self.put('OneDrive/export.json','chatgpt',[chat('sample','ordinary question')])
         with warnings.catch_warnings(record=True) as seen:

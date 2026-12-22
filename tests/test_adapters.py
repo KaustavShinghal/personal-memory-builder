@@ -288,6 +288,27 @@ class AdapterTests(unittest.TestCase):
         messages[0].pop('uuid')
         self.assertEqual(adapters.parse(self.put('data.json',data),'claude')[0],[])
 
+    def test_claude_active_selectors_must_agree_for_flat_and_linked_chats(self):
+        for linked in (False, True):
+            messages = [{'uuid':key,'sender':'human','text':key,'created_at':'2024-01-01T00:00:00Z'}
+                        for key in ('a','b','c')]
+            if linked:
+                for item in messages[1:]:
+                    item['parent_message_uuid']='a'
+            record = {'uuid':'example','chat_messages':messages,'current_node':'c'}
+            for selector in ('b', False, [], ''):
+                with self.subTest(linked=linked, selector=selector):
+                    record['current_message_uuid']=selector
+                    withheld=set()
+                    rows,stats=adapters.parse(self.put('data.json',[record]),'claude',withheld=withheld)
+                    self.assertEqual(rows,[])
+                    self.assertEqual(withheld,{'example'})
+                    self.assertEqual(stats['estimated_current_branch'],0)
+            for selector in ('c', None):
+                record['current_message_uuid']=selector
+                rows,_=adapters.parse(self.put('data.json',[record]),'claude')
+                self.assertEqual([m['node'] for m in rows[0]['messages']],['a','c'] if linked else ['a','b','c'])
+
     def test_current_codex_item_records_and_legacy_phase(self):
         def item(identifier,kind,text,phase=None):
             return {'type':'event_msg','timestamp':'2024-01-01T00:00:00Z','payload':{'type':'item_completed',

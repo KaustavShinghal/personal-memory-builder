@@ -32,7 +32,7 @@ VERSION = builder.VERSION
 RUN = "python -I -B -X utf8 "
 REPLAY = RUN + "tools/build_site.py --trace"
 CORE = RUN + "builder.py "
-ASSETS = ("architecture.svg", "harbor.svg", "mark.svg", "social.png", "site.css", "site.js")
+ASSETS = ("memory.svg", "font.css", "OFL.txt", "architecture.svg", "harbor.svg", "mark.svg", "social.png", "site.css", "site.js")
 CHECK = builder.check
 
 
@@ -123,27 +123,84 @@ def chapter_list(search=False):
     <input id="q" type="search" placeholder="Try ZIP, privacy, restore…" autocomplete="off">
     <span id="matches" role="status"></span></div>""" if search else ""
     return control + '<div class="directory">' + "".join(
-        f'<a href="@/{key}/index.html" data-page="{key}"><span class="label">0{i} / {key}</span>'
+        f'<a href="@/{key}/index.html" data-page="{key}"><span class="label">{key}</span>'
         f'<strong>{PAGES[key][0]}</strong><span>{PAGES[key][1]}</span></a>'
         for i, key in enumerate(GUIDES, 1)) + '</div>'
 
 
 def home():
+    messages = TRACE["calls"]["thread"]["evidence"]
+    states = [
+        ("h1", "Jan 1", "Blue covers", "The owner chose blue covers. Printing still needs a signed proof."),
+        ("h2", "Jan 2", "Rehearsal", "The assistant suggested printing. The rehearsal alone doesn’t clear the order."),
+        ("h3", "Jan 3", "Correction", "The cover changed to amber. The real print failed. A signed proof is still required.")
+    ]
+    switches = "".join(f'<button type="button" data-state="{key}" aria-pressed="{str(key=="h3").lower()}">{date}<span>{title}</span></button>'
+                       for key, date, title, _ in states)
+    panes = ""
+    for key, date, title, text in states:
+        msg = messages["harbor/"+key]
+        who = "Owner" if msg["role"] == "user" else "Assistant"
+        panes += f"""<div data-record="{key}"><div class="excerpt"><p>{who} · {date}, 2025</p>
+          <blockquote>“{escape(msg["text"])}”</blockquote>
+          {link("@/demo/index.html#latest-"+key, "View original message")}</div>
+          <div class="meaning"><strong>{title}</strong><p>{text}</p></div></div>"""
+    score = TRACE["harbor"]
     return f"""<section class="hero wrap">
-    <div>{stamp(f'Local-first software &nbsp; / &nbsp; v{VERSION}')}
-    <h1>Find the message<br>that <em>changed</em><br>the plan.</h1>
-    <p class="lead">{PAGES[""][1]}</p>
-    <div class="buttons">{nav('demo', 'Try the demo &nbsp; →', 'button')}{nav('quickstart', 'Build your own', 'button outline')}</div>
-    <p class="fine">Local search needs no paid service or API key. A connected assistant can read the full included archive and may send text to its provider.</p></div>
-    <figure><img src="@/assets/harbor.svg" width="600" height="535" alt="A lighthouse rises above waves formed by the pages of a book."></figure></section>
-    <section class="band"><div class="wrap"><div>{stamp("Fictional example &nbsp; / &nbsp; Harbor")}
-    <h2>Can I send Harbor to print?</h2><p>Wait for a signed proof. The cover changed from blue to amber. The rehearsal passed, but the real print failed.</p>
-    {nav("demo","Follow the correction &nbsp; →")}</div>
-    <div class="quote">{stamp("Owner &nbsp; / &nbsp; 03 Jan 2025")}
-    <blockquote>“{escape(TRACE["calls"]["thread"]["evidence"]["harbor/h3"]["text"])}”</blockquote>
-    {link("@/demo/index.html#latest-h3","View original message &nbsp; ↗")}</div></div></section>
-    <section class="wrap chapters"><h2>{nav("guide","Field guide &nbsp; ↗")}</h2>
-    {chapter_list()}</section>"""
+    <div class="pitch">
+    <h1>One memory for<br>your AI chats.</h1>
+    <p>Turn your ChatGPT, Claude and Codex exports into one searchable archive on your computer. Trace answers back to the original messages.</p>
+    <div class="buttons">{nav('demo', '<span class="play" aria-hidden="true"></span>Try the demo', 'button')}{nav('quickstart', 'Set up locally', 'button outline')}</div>
+    </div>
+    <figure><img src="@/assets/memory.svg" width="680" height="630" alt=""></figure></section>
+    <section class="wrap strip" aria-label="Local software requirements">
+    <div><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM1 20h22"/></svg>Runs offline</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="16" cy="8" r="5"/><path d="m12 12-9 9m3-3 3 3m0-6 3 3"/></svg>No API key required</div>
+    <div><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Python 3.11+</div>
+    <div><svg viewBox="0 0 24 24"><path d="M6 3v13m12-7q0 6-12 6"/><circle cx="6" cy="5" r="3" fill="white"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg>Apache 2.0 license</div>
+    </section>
+    <section class="wrap story">
+    <div class="intro"><h2>What changed<br>since last time?</h2>
+    <p>Follow a fictional print order across three messages. See which advice the owner corrected and which condition still holds.</p></div>
+    <div class="timeline">
+    <div class="controls" role="group" aria-label="Harbor messages" hidden>{switches}</div>
+    <div aria-live="polite">{panes}</div></div></section>
+    <section class="dark"><div class="wrap split">
+    <div><h2>Keep control of<br>your archive.</h2>
+    <p>Review conversations before indexing. Leave out shared chats, sensitive topics and anything you’re unsure about.</p>{nav('privacy','Read the privacy guide')}</div>
+    <dl><dt>On your computer</dt><dd>Local search runs on a plaintext SQLite index. Protect your folder and backups with device encryption.</dd>
+    <dt>With an assistant</dt><dd>A connected client can read the entire approved archive and send excerpts to its model provider. Connect only a client you trust.</dd></dl></div></section>
+    <section class="wrap split formats"><div><h2>Bring your<br>conversations.</h2><p>Start with a copy of your export. The importer reads supported text and leaves the originals alone.</p>{nav("import","Check your export format")}</div>
+    <dl><dt>ChatGPT</dt><dd>Conversation JSON or export ZIP</dd>
+    <dt>Claude</dt><dd>Account conversation JSON or ZIP</dd>
+    <dt>Codex</dt><dd>Local session JSONL or ZIP</dd></dl></section>
+    <section class="wrap split tools"><div><h2>Give an assistant<br>the evidence.</h2>
+    <p>Connect a compatible local client over MCP. Its {TOOLS} read-only tools can find a decision, read the surrounding replies and check the source.</p>
+    {nav('mcp', 'See how to connect')}</div>
+    <div class="sequence"><div>Find the relevant project<code>get_task_context</code></div>
+    <div>Follow the discussion<code>read_conversation</code></div>
+    <div>Verify the exact words<code>get_source_message</code></div></div></section>
+    <section class="wrap split checks"><div><h2>Check the results<br>yourself.</h2>
+    <p>Replay the fictional Harbor tests, including a withheld conversation and a date cutoff. These checks measure retrieval on this example. Accuracy on your archive can vary.</p>
+    {nav('evaluation','Reproduce the checks')}</div>
+    <div class="metric"><strong>{score["passed"]} <span>/ {score["total"]}</span></strong><p>Harbor cases passed · {score["assertions"]} assertions</p></div></section>
+    <section class="wrap faq"><h2>Before you start</h2>
+    <details><summary>Can I use this with ChatGPT on the web?</summary>
+    <p>You can import a ChatGPT export. The web app needs a hosted connection to query it directly. This release runs locally. The {nav("mcp","connection guide")} covers Codex and Claude Code projects.</p></details>
+    <details><summary>What happens when I add new chats?</summary>
+    <p>New chats stay out until you refresh the archive. Review the updated export, build a fresh snapshot and check one new message and one exclusion before reconnecting.</p></details>
+    <details><summary>Can I remove a conversation later?</summary>
+    <p>Yes. Disconnect your clients, exclude the conversation and rebuild. Verify that the message is gone from search. Check older copies, backups and provider histories separately.</p></details>
+    <details><summary>Does the browser demo read my files?</summary>
+    <p>No. The demo replays fictional messages bundled with this site. To start with your own files, use the {nav("quickstart","local setup guide")}.</p></details>
+    </section>
+    <section class="start"><div class="wrap"><h2>Try it with fictional chats.</h2>
+    <p>Open the browser demo or run this command from the extracted source folder.</p>
+    {command(CORE+'demo')}
+    <div class="buttons">{nav("quickstart","Get started","button")}{nav("guide","Browse the guide","button outline")}</div></div></section>"""
+
+
+
 
 
 def card(group, ref, key):
@@ -205,7 +262,7 @@ def demo():
     <button type="button" id="reset">↺ Reset</button></div>
     <div role="status" class="sr" id="announce"></div>
     {''.join(item[1] for item in scenes.values())}
-    <div class="buttons">{nav('quickstart','Try on my computer &nbsp; →','button')}
+    <div class="buttons">{nav('quickstart','Try on my computer','button')}
     {nav('evaluation','Reproduce the checks')}{source('examples/conversations.json','Inspect this example on GitHub')}</div></div>"""
 
 
@@ -218,7 +275,7 @@ def field_notes():
     quote = escape(TRACE["calls"]["thread"]["evidence"]["harbor/h3"]["text"])
     cases = f'{score["passed"]} of {score["total"]} cases passed across {score["assertions"]} assertions'
     return {
-        "quickstart": f"""<p>Start with the fictional Harbor archive. The local core needs no API key, model download or paid service.</p>
+        "quickstart": f"""<p>{link(REPO+"/releases/tag/"+REF, "Download the source release") if REPO else "Use the source folder that contains this site."} Start with the fictional Harbor archive. The local core needs no API key, model download or paid service.</p>
         <h2>1. Check the interpreter</h2>
         <p>Extract the source package and open a terminal in the folder containing <code>builder.py</code>. Use Python 3.11 or later with SQLite 3.35+, JSON and FTS5. Replace <code>python</code> with your interpreter command if necessary.</p>
         {command(CORE+'doctor')}
@@ -328,7 +385,7 @@ def field_notes():
 
 def article(route, body):
     index = GUIDES.index(route)
-    here = f'0{index+1} &nbsp; / &nbsp; {route}'
+    here = "Field guide"
     following = GUIDES[(index + 1) % len(GUIDES)]
     menu = ''.join(nav(key, PAGES[key][0], "selected" if key == route else "") for key in GUIDES)
     return f"""<div class="wrap reading">
@@ -353,8 +410,8 @@ def page(route, content, base):
         canonical = f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
     search = '<script src="@/guide/search.js" defer></script>' if route == "guide" else ""
     menu = ''.join(nav(key, label, "selected" if route == key else "")
-                   for key, label in (("demo","Demo"),("guide","Guide"),("privacy","Privacy")))
-    github = link(REPO, "GitHub ↗") if REPO else ""
+                   for key, label in (("demo","Demo"),("guide","Docs"),("privacy","Privacy"),("research","Research")))
+    github = link(REPO, "GitHub") if REPO else ""
     result = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -362,20 +419,21 @@ def page(route, content, base):
 <meta name="description" content="{summary}">{canonical}
 <meta property="og:type" content="website"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{summary}"><meta property="og:image" content="{base or offline}assets/social.png">
-<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
-<meta name="theme-color" content="#faf8f1">
-<link rel="icon" href="@/assets/mark.svg"><link rel="stylesheet" href="@/assets/site.css">
+<meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="@/assets/mark.svg"><link rel="stylesheet" href="@/assets/font.css"><link rel="stylesheet" href="@/assets/site.css">
 {search}<script src="@/assets/site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
 <a href="@/index.html" class="wordmark"><img src="@/assets/mark.svg" width="40" height="40" alt="">{NAME}</a>
-<nav aria-label="Primary">{menu}{github}{nav('quickstart','Get started &nbsp; →','button')}</nav>
+<button id="toggle" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<nav id="links" aria-label="Primary">{menu}{github}{nav('quickstart','Get started','button')}</nav>
 </header>
 <main id="main">{content}</main>
 <footer class="wrap">
 <div><a href="@/index.html" class="wordmark"><img src="@/assets/mark.svg" width="31" height="31" alt="">{NAME}</a>
-<p>Version {VERSION} &nbsp; · &nbsp; Apache-2.0</p></div>
+<p>Version {VERSION} &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; {link("@/assets/OFL.txt","Font license")}</p></div>
 <nav aria-label="More">{nav('research','Research')}{nav('troubleshooting','Help')}{link('@/capabilities.json','Capabilities')}{github}</nav></footer>
 </body></html>
 """

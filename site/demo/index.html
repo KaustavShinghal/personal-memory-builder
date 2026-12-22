@@ -5,15 +5,16 @@
 <meta name="description" content="Replay a fictional decision and inspect the evidence behind each answer.">
 <meta property="og:type" content="website"><meta property="og:title" content="Can I send Harbor to print? · Personal Memory Builder">
 <meta property="og:description" content="Replay a fictional decision and inspect the evidence behind each answer."><meta property="og:image" content="../assets/social.png">
-<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
-<meta name="theme-color" content="#faf8f1">
-<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
 <a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
-<nav aria-label="Primary"><a class="selected" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+<button id="toggle" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<nav id="links" aria-label="Primary"><a class="selected" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Docs</a><a class="" href="../privacy/index.html">Privacy</a><a class="" href="../research/index.html">Research</a><a class="button" href="../quickstart/index.html">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap demo">
     <span class="label">Fictional archive &nbsp; / &nbsp; Replay</span>
@@ -76,10 +77,10 @@
     <blockquote>For Anchor, both editors approved the glued spine.</blockquote></article></div>
     </div><details><summary>How it worked</summary><p>During the site build, Python screened the fictional export and queried a local SQLite index through the same functions that serve MCP requests. This page replays selected fields. Open the <a class="" href="../trace.json">recorded retrieval results</a> for exact arguments and excerpts.</p>
     <ul><li><code>read_conversation</code> · {&quot;chat_id&quot;: &quot;fulmar&quot;, &quot;center_node&quot;: &quot;f2&quot;}</li><li><code>get_source_message</code> · {&quot;chat_id&quot;: &quot;anchor&quot;, &quot;node&quot;: &quot;a1&quot;}</li><li><code>get_source_message</code> · {&quot;chat_id&quot;: &quot;jetty&quot;, &quot;node&quot;: &quot;j1&quot;, &quot;include_alternate&quot;: true}</li></ul><p>To rerun every call, use the project root and Python 3.11+ with SQLite FTS5.</p><pre><code>python -I -B -X utf8 tools/build_site.py --trace</code></pre></details></section>
-    <div class="buttons"><a class="button" href="../quickstart/index.html">Try on my computer &nbsp; →</a>
+    <div class="buttons"><a class="button" href="../quickstart/index.html">Try on my computer</a>
     <a class="" href="../evaluation/index.html">Reproduce the checks</a></div></div></main>
 <footer class="wrap">
 <div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
-<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>
 <nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
 </body></html>

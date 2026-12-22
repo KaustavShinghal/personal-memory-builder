@@ -274,6 +274,11 @@ def _claude(obj, stats):
     if len(items)!=len({m['uuid'] for m in items}):
         stats['unsupported_records'] += 1
         return None
+    selectors = [obj[k] for k in ('current_node', 'current_message_uuid') if obj.get(k) is not None]
+    if any(not isinstance(value, str) or not value.strip() for value in selectors) or len(set(selectors)) > 1:
+        stats['unsupported_records'] += 1
+        return None
+    selected = selectors[0] if selectors else None
     if any(m.get('parent_message_uuid') for m in items):
         byid = {m.get('uuid'): m for m in items if isinstance(m.get('uuid'), str) and m.get('uuid')}
         if len(byid) != len(items):
@@ -282,11 +287,7 @@ def _claude(obj, stats):
         parents = {m.get('parent_message_uuid') for m in items}
         leaves = [m for m in items if m['uuid'] not in parents]
         # Prefer an explicit active leaf; otherwise only a uniquely latest dated leaf is defensible.
-        selected = obj.get('current_node') or obj.get('current_message_uuid')
         if selected:
-            if not isinstance(selected, str):
-                stats['unsupported_records'] += 1
-                return None
             last = byid.get(selected)
             if not last or selected not in {m['uuid'] for m in leaves}:
                 stats['unsupported_records'] += 1
@@ -314,9 +315,7 @@ def _claude(obj, stats):
             node = byid[node].get('parent_message_uuid')
         stats['nonactive_records'] += len(items) - len(seen)
         items = list(reversed(chain))
-    elif (obj.get('current_node') or obj.get('current_message_uuid')) and (
-        not items or (obj.get('current_node') or obj.get('current_message_uuid'))!=items[-1]['uuid']
-    ):
+    elif selected and (not items or selected != items[-1]['uuid']):
         stats['unsupported_records']+=1
         return None
     messages = []

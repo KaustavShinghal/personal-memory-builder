@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#143e9c">
-<title>Personal Memory Builder</title>
-<circle cx="26" cy="10" r="7" fill="#ffb737"/>
-<path d="M3 10q12 0 19 10v19Q13 30 3 30zm42 0q-12 0-19 10v19q9-9 19-9zM2 33q12 0 20 9v3Q13 37 2 37zm44 0q-12 0-20 9v3q9-8 20-8z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#1455ed"><path d="M3 15 24 4l21 11-21 11zM3 24l6-3.2 15 7.9 15-7.9 6 3.2-21 11zM3 33l6-3.2 15 7.9 15-7.9 6 3.2-21 11z"/></svg>

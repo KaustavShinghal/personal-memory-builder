@@ -7,3 +7,7 @@ The linked preprint and its associated research materials have separate
 terms and are not included. The license does not grant rights in imported
 conversations, third-party names, models, trademarks or external services.
 No model weights or third-party runtime packages are bundled.
+
+In the website distribution only, the Figtree typeface in site/assets/font.css is distributed under
+the SIL Open Font License 1.1. See site/assets/OFL.txt for its copyright
+and terms. The font is separate from the Apache-licensed original work.

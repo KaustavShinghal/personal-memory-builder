@@ -20,6 +20,16 @@ class Boundaries(unittest.TestCase):
         self.root = Path(td.name).resolve()
         self.path = self.root / 'copy'
 
+    def test_snapshot_rejects_nested_reports_and_releases(self):
+        self.path.mkdir()
+        b.save(self.path/'release.json', {})
+        target = self.path/'subfolder'/'report.json'
+        with self.assertRaisesRegex(ValueError, 'outside snapshots'):
+            b.save(target, {})
+        with self.assertRaisesRegex(ValueError, 'outside snapshots'):
+            b.publish(self.path/'subfolder', 'demo', lambda stage: None)
+        self.assertFalse(target.parent.exists())
+
     def test_storage_and_package(self):
         for marker in ('.git', 'archive/.git'):
             (self.root / marker).parent.mkdir(exist_ok=True)

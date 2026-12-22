@@ -137,7 +137,13 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'),object_pairs_hook=unique)
 
 
+def outside_snapshot(path):
+    check(not any((d/'release.json').exists() for d in path.parents),
+          'Choose a private output folder outside snapshots')
+
+
 def save(path,obj):
+    outside_snapshot(path)
     path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
     with open(path,'x',encoding='utf8',opener=lambda p,flags:os.open(p,flags,0o600)) as f:
         json.dump(obj,f,ensure_ascii=False,indent=2,allow_nan=False)
@@ -205,6 +211,7 @@ def open_release(folder,expected_owner):
 
 def publish(out,owner,populate):
     out=private(out)
+    outside_snapshot(out)
     check(not out.exists(),'Choose an unused output directory. Previous releases are immutable.')
     out.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent,prefix='.building-') as temp:

@@ -127,6 +127,20 @@ class Site(unittest.TestCase):
         self.assertNotRegex(script, r"fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage")
         self.assertNotRegex((assets / "site.css").read_text("utf-8"), r"url\s*\(|@import")
 
+    def test_local_font_and_record_switcher(self):
+        import re
+        import base64
+        font = (site.SITE / "assets/font.css").read_text("utf8")
+        self.assertEqual(font.count("url("), 1)
+        self.assertNotIn("@import", font)
+        data = re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)', font)
+        self.assertEqual(len(data), 1)
+        self.assertTrue(base64.b64decode(data[0], validate=True).startswith(b"wOF2"))
+        self.assertIn("Open Font License", (site.SITE / "assets/OFL.txt").read_text("utf8"))
+        page = Page((site.SITE / "index.html").read_text("utf8"))
+        for key in ["data-record", "data-state"]:
+            self.assertEqual([a[key] for _, a in page.tags if key in a], ["h1", "h2", "h3"])
+
     def test_reject_untrusted_destinations(self):
         for bad in ("http://host.invalid/", "https://host.invalid/../", "https://x.invalid/?secret=key"):
             with self.assertRaises(ValueError):
@@ -139,4 +153,3 @@ class Site(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

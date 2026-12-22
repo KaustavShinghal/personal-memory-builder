@@ -5,20 +5,21 @@
 <meta name="description" content="Run the fictional example, then review your own exports offline.">
 <meta property="og:type" content="website"><meta property="og:title" content="Build your first memory · Personal Memory Builder">
 <meta property="og:description" content="Run the fictional example, then review your own exports offline."><meta property="og:image" content="../assets/social.png">
-<meta property="og:image:alt" content="Personal Memory Builder. Find the message that changed the plan.">
-<meta name="theme-color" content="#faf8f1">
-<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<meta property="og:image:alt" content="Personal Memory Builder. One memory for your AI chats.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/font.css"><link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
 <a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="40" height="40" alt="">Personal Memory Builder</a>
-<nav aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Guide</a><a class="" href="../privacy/index.html">Privacy</a><a class="button" href="../quickstart/index.html">Get started &nbsp; →</a></nav>
+<button id="toggle" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<nav id="links" aria-label="Primary"><a class="" href="../demo/index.html">Demo</a><a class="" href="../guide/index.html">Docs</a><a class="" href="../privacy/index.html">Privacy</a><a class="" href="../research/index.html">Research</a><a class="button" href="../quickstart/index.html">Get started</a></nav>
 </header>
 <main id="main"><div class="wrap reading">
     <aside><a class="" href="../guide/index.html">← &nbsp; Field guide</a><a class="selected" href="../quickstart/index.html">Build your first memory</a><a class="" href="../import/index.html">Which exports can I use?</a><a class="" href="../privacy/index.html">What leaves my computer?</a><a class="" href="../mcp/index.html">Connect an assistant</a><a class="" href="../decisions/index.html">Read a changing decision</a><a class="" href="../evaluation/index.html">Check the evidence</a><a class="" href="../research/index.html">What does the research show?</a><a class="" href="../troubleshooting/index.html">Troubleshoot a local build</a></aside>
-    <article><span class="label">01 &nbsp; / &nbsp; quickstart &nbsp; / &nbsp; v1.0.0</span><h1>Build your first memory</h1>
-    <p>Start with the fictional Harbor archive. The local core needs no API key, model download or paid service.</p>
+    <article><span class="label">Field guide &nbsp; / &nbsp; v1.0.0</span><h1>Build your first memory</h1>
+    <p>Use the source folder that contains this site. Start with the fictional Harbor archive. The local core needs no API key, model download or paid service.</p>
         <h2>1. Check the interpreter</h2>
         <p>Extract the source package and open a terminal in the folder containing <code>builder.py</code>. Use Python 3.11 or later with SQLite 3.35+, JSON and FTS5. Replace <code>python</code> with your interpreter command if necessary.</p>
         <pre><code>python -I -B -X utf8 builder.py doctor</code></pre>
@@ -41,6 +42,6 @@
     <hr><a class="" href="../import/index.html">Next &nbsp; / &nbsp; Which exports can I use? &nbsp; →</a></article></div></main>
 <footer class="wrap">
 <div><a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="31" height="31" alt="">Personal Memory Builder</a>
-<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0</p></div>
+<p>Version 1.0.0 &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a class="" href="../assets/OFL.txt">Font license</a></p></div>
 <nav aria-label="More"><a class="" href="../research/index.html">Research</a><a class="" href="../troubleshooting/index.html">Help</a><a class="" href="../capabilities.json">Capabilities</a></nav></footer>
 </body></html>

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import subprocess
 import tomllib
 from urllib.parse import unquote
 
@@ -51,6 +52,11 @@ def main():
         require(target.read_text(encoding='utf8')==body,'Generated reference out of date: '+name)
     if write:
         return
+    # A source ZIP has no Git metadata. In a checkout reject unreviewed tracked paths.
+    if (ROOT/'.git').exists():
+        listed = {line.split('  ', 1)[1] for line in (ROOT/'SHA256SUMS.txt').read_text('utf8').splitlines()}
+        tracked = subprocess.check_output(['git','ls-files','-z'], cwd=ROOT).decode('utf8').split('\0')
+        require(set(tracked[:-1]) == listed | {'SHA256SUMS.txt'}, 'Tracked files differ from release manifest')
     require(cap==b.read_json(ROOT/'site'/'capabilities.json'),'Rebuild the static site')
     for doc in ROOT.rglob('*.md'):
         if any(part in {'.git','.venv','build'} for part in doc.relative_to(ROOT).parts):

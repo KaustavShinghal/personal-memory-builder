@@ -3,6 +3,7 @@ from collections import Counter
 from pathlib import Path
 import json
 import re
+import warnings
 
 import adapters
 from builder import owner_id, check, read_json, digest, file_digest, private, source_path, serialize
@@ -110,7 +111,22 @@ def plan_for(filename, *, previews=None):
                 blocked_reasons[key]='branch_of_withheld'
                 stats['branch_copies_withheld']+=1
     check(not (conflicts-withheld-excluded),'Conflicting versions of an ID. Select one complete export per conversation.')
-    check(set(allow).union(projects,families)<=set(seen)|withheld|excluded,
+    known=set(seen)|withheld
+    unmatched=excluded-known
+    if unmatched:
+        stats['unmatched_exclusions']=len(unmatched)
+        warnings.warn('Some exclusions have no matching inventory ID. Check missing sources and exact chat_id values, '
+                      'including claude: and codex: prefixes.',stacklevel=1)
+        # A missing ChatGPT ID may legitimately share its suffix with a separately
+        # approved conversation. Never let that ambiguity lead to automatic inclusion.
+        if not cfg['shared']:
+            available=known-excluded-withheld
+            for key in unmatched:
+                normalized=adapters._id(key)
+                check(not available.intersection((normalized,'claude:'+normalized,'codex:'+normalized)),
+                      'An exclusion matches a source ID but not its inventory chat_id. '
+                      'Use the exact inventory chat_id or switch to shared review.')
+    check(set(allow).union(projects,families)<=known|excluded,
           'Review map has unknown chat IDs. Remove stale entries.')
     included=[]
     inventory=[]
